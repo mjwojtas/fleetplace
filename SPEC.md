@@ -79,7 +79,7 @@ Zmiany względem v1:
 | Disclaimer, wynik (rozwijany, nad werdyktem) | „Od czego zależy Twój zarobek?”: **Obrót na godzinę:** miasto, pory i dni jazdy (wieczory, weekendy, wydarzenia), pogoda, Twoje doświadczenie i to, ile kursów przyjmujesz. **Liczba godzin**, które faktycznie przejeździsz. **Koszty:** prowizja aplikacji, VAT od przejazdów, opłaty partnera, wynajem auta, paliwo (LPG czy benzyna, spalanie Twojego auta). **Bonusy i napiwki:** mogą podnieść zarobek, ale ich nie wliczamy. **Podatek i ZUS:** nie odejmujemy, bo zależą od Twojej umowy i sytuacji. „Dlatego pokazujemy przedział, a nie dokładną kwotę. Warunki zawsze potwierdź u partnera.” |
 | Zarobek jako przedział | „Zarobisz [od]–[do] zł miesięcznie, pracując [H] h tygodniowo”, pod spodem „typowo [kwota] zł”; w trybie A dodatkowo „Zależnie od obrotu na godzinę: [od]–[do] h.” |
 | Opłata miesięczna w źródle | „[kwota] zł/mies. (≈ [kwota tygodniowa] zł/tydz.)”, np. „50 zł/mies. (≈ 11,54 zł/tydz.)” |
-| Wprowadzenie, tytuł *(propozycja, krok 3)* | „Znajdź partnera flotowego, który się opłaca” |
+| Wprowadzenie, tytuł *(propozycja, krok 3)* | „Znajdź partnera flotowego, który Tobie się opłaca!” |
 | Wprowadzenie, tekst *(propozycja)* | „Odpowiedz na 5 krótkich pytań. Porównamy oferty partnerów w Twoim mieście i pokażemy, ile zarobisz albo ile musisz jeździć. Nie pytamy o imię, telefon ani e-mail.” |
 | Podsumowanie, tryb B *(propozycja)* | „Szukamy partnera dla kierowcy z [miasta], który chce sprawdzić, ile zarobi, jeżdżąc około [H] godzin tygodniowo [autem].” |
 | Brak obrotu na godzinę *(propozycja)* | „Nie mamy publicznego źródła obrotu na godzinę dla tego miasta. Wpisz w „Twoich założeniach”, ile średnio płacą pasażerowie za godzinę jazdy, a policzymy wynik.” |

@@ -10,7 +10,7 @@ export const COPY = {
   hourlyEstimate:
     "Szacunek. Nie mamy publicznego źródła obrotu na godzinę dla Trójmiasta. Przyjęliśmy wartości jak dla Krakowa, bo źródło podaje dla Gdańska i Krakowa ten sam przedział zarobków. Jeśli wiesz, ile zarabiasz na godzinę, wpisz swoją wartość.",
   intro: {
-    title: "Znajdź partnera flotowego, który się opłaca",
+    title: "Znajdź partnera flotowego, który Tobie się opłaca!",
     body:
       "Odpowiedz na 5 krótkich pytań. Porównamy oferty partnerów w Twoim mieście i pokażemy, ile zarobisz albo ile musisz jeździć. Nie pytamy o imię, telefon ani e-mail.",
     start: "Zaczynamy",

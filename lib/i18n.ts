@@ -291,7 +291,7 @@ export const UK: Dict = {
     hourlyEstimate:
       "Оцінка. Ми не маємо публічного джерела обороту за годину для Триміста. Взяли значення як для Кракова, бо джерело подає для Гданська і Кракова однаковий діапазон заробітку. Якщо знаєте свій заробіток за годину, введіть власне значення.",
     intro: {
-      title: "Знайдіть флотового партнера, з яким вигідно працювати",
+      title: "Знайдіть флотового партнера, з яким вигідно саме вам!",
       body:
         "Дайте відповідь на 5 коротких запитань. Ми порівняємо пропозиції партнерів у вашому місті та покажемо, скільки ви заробите або скільки потрібно їздити. Ми не питаємо імені, телефону чи e-mail.",
       start: "Почати",
@@ -519,7 +519,7 @@ export const EN: Dict = {
     hourlyEstimate:
       "Estimate. We have no public source for hourly turnover in Tricity. We use the Kraków values because a source gives the same earnings range for Gdańsk and Kraków. If you know your hourly earnings, enter your own value.",
     intro: {
-      title: "Find a fleet partner that pays off",
+      title: "Find a fleet partner that pays off for you!",
       body:
         "Answer 5 short questions. We compare partner offers in your city and show how much you will earn or how many hours you need to drive. We do not ask for your name, phone or e-mail.",
       start: "Start",
