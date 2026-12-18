@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { track } from "@/lib/analytics";
 import type { Assumptions, Offer } from "@/lib/calc";
 import {
   COPY,
@@ -40,6 +41,11 @@ const pct = (fraction: number) => String(Math.round(fraction * 1000) / 10).repla
 
 export function Results({ offers, partners, assumptions, dataDate, answers, onAnswersChange, onRestart }: ResultsProps) {
   const base = assumptions.find((a) => a.city === answers.city) as Assumptions;
+  useEffect(() => {
+    track("results_view", { city: answers.city });
+    // Once per visit to the results screen, not on every assumption change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   // Petrol costs about twice as much as LPG per km (seed data note); LPG is the city default.
   const fuelDefaults: Record<FuelType, number> = { lpg: base.fuelPercent, petrol: base.fuelPercent * 2 };
 
@@ -533,6 +539,7 @@ function OfferCard({
           href={href}
           target="_blank"
           rel="noopener noreferrer nofollow"
+          onClick={() => track("partner_click", { offerId: offer.id, city: offer.city })}
           className="rounded-xl border-2 border-burgundy-700 px-4 py-2 text-center text-sm font-semibold text-burgundy-800 hover:bg-burgundy-50 dark:border-burgundy-500 dark:text-burgundy-300 dark:hover:bg-burgundy-950"
         >
           {COPY.goToPartner}

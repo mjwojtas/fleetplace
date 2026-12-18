@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { track } from "@/lib/analytics";
 import type { Assumptions, City } from "@/lib/calc";
 import {
   CAR_OPTIONS,
@@ -39,11 +40,19 @@ const TOTAL_QUESTIONS = 5;
 
 /**
  * The driver path: intro -> 5 questions -> summary -> results.
- * Answers live only in this component's state: nothing is stored or sent anywhere.
+ * Answers live only in this component's state. Only anonymous funnel events are sent (lib/analytics.ts).
  */
 export function DriverFlow({ offers, partners, assumptions, dataDate }: DriverFlowProps) {
   const [step, setStep] = useState<Step>("intro");
   const [draft, setDraft] = useState<Draft>({ priorities: [] });
+
+  // Anonymous funnel events: which screen was reached, never the answers themselves (except the city).
+  useEffect(() => {
+    if (step === "intro") track("intro_view");
+    else if (step === "summary") track("summary_view", { city: draft.city });
+    // results_view is sent by the Results screen.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step]);
 
   const answers: DriverAnswers | null =
     draft.city !== undefined && draft.hours !== undefined && draft.target !== undefined && draft.car !== undefined
@@ -57,6 +66,7 @@ export function DriverFlow({ offers, partners, assumptions, dataDate }: DriverFl
   };
 
   const choose = (patch: Partial<Draft>, next: Step) => {
+    if (typeof step === "number") track("question_answered", { step, city: patch.city ?? draft.city });
     setDraft((d) => ({ ...d, ...patch }));
     setStep(next);
   };
@@ -71,7 +81,14 @@ export function DriverFlow({ offers, partners, assumptions, dataDate }: DriverFl
             <strong className="font-semibold text-zinc-900 dark:text-zinc-100">{COPY.intro.disclaimerTitle}</strong>{" "}
             {COPY.intro.disclaimer}
           </aside>
-          <PrimaryButton onClick={() => setStep(1)}>{COPY.intro.start}</PrimaryButton>
+          <PrimaryButton
+            onClick={() => {
+              track("interview_start");
+              setStep(1);
+            }}
+          >
+            {COPY.intro.start}
+          </PrimaryButton>
         </div>
       </Screen>
     );
@@ -179,7 +196,14 @@ export function DriverFlow({ offers, partners, assumptions, dataDate }: DriverFl
             );
           })}
           <div className="pt-2">
-            <PrimaryButton onClick={() => setStep("summary")}>{COPY.next}</PrimaryButton>
+            <PrimaryButton
+              onClick={() => {
+                track("question_answered", { step: 5, city: draft.city });
+                setStep("summary");
+              }}
+            >
+              {COPY.next}
+            </PrimaryButton>
           </div>
         </Question>
       )}
