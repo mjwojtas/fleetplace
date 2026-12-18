@@ -24,7 +24,7 @@ export interface Partner {
 }
 
 export interface SeedData {
-  meta: { version: number; collectedAt: string; status: string; note?: string };
+  meta: { version: number; collectedAt: string; verifiedAt?: string; status: string; note?: string };
   assumptions: Assumptions[];
   partners: Partner[];
   offers: Offer[];
