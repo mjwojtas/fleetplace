@@ -7,6 +7,8 @@ import type { CarChoice } from "./data";
 import type { DriverAnswers, Priority, RankingResult, Relaxation } from "./ranking";
 
 export const COPY = {
+  hourlyEstimate:
+    "Szacunek. Nie mamy publicznego źródła obrotu na godzinę dla Trójmiasta. Przyjęliśmy wartości jak dla Krakowa, bo źródło podaje dla Gdańska i Krakowa ten sam przedział zarobków. Jeśli wiesz, ile zarabiasz na godzinę, wpisz swoją wartość.",
   intro: {
     title: "Znajdź partnera flotowego, który się opłaca",
     body:

@@ -99,6 +99,8 @@ export interface Assumptions {
   hourlyTurnoverLow?: number | null;
   /** Upper bound of turnover per hour (PLN). The base value must lie within the range. */
   hourlyTurnoverHigh?: number | null;
+  /** True when the hourly turnover is an assumption without a city-specific public source; the UI labels it as an estimate. */
+  hourlyTurnoverEstimate?: boolean;
   /** paliwo_proc_domyślne: fuel cost as a fraction of turnover, "f". */
   fuelPercent: number;
   /** prowizja_aplikacji: app commission as a fraction of turnover, "c". */

@@ -52,8 +52,9 @@ export function Results({ offers, partners, assumptions, dataDate, answers, onAn
   const [commission, setCommission] = useState(pct(base.appCommission));
   const [hours, setHours] = useState(String(answers.hours));
   // Collapsed on phones so the ranking is visible first; always open on desktop (lg).
-  // Opens by default when the city has no hourly turnover and the driver must type it.
-  const [panelOpen, setPanelOpen] = useState(base.hourlyTurnover === null);
+  // Opens by default when the city has no hourly turnover (the driver must type it)
+  // or when the default is only an estimate, so the driver sees the warning.
+  const [panelOpen, setPanelOpen] = useState(base.hourlyTurnover === null || base.hourlyTurnoverEstimate === true);
 
   const effective: Assumptions = useMemo(() => {
     const h = parseNumber(hourly);
@@ -89,6 +90,7 @@ export function Results({ offers, partners, assumptions, dataDate, answers, onAn
       : range
         ? `${formatInt(range.low)}–${formatInt(range.high)} zł/h (typowo ${formatInt(effective.hourlyTurnover)})`
         : `${formatInt(effective.hourlyTurnover)} zł/h`;
+  const hourlySummaryLabel = base.hourlyTurnoverEstimate ? `${hourlySummary}, szacunek` : hourlySummary;
 
   const updateHours = (value: string) => {
     setHours(value);
@@ -128,7 +130,7 @@ export function Results({ offers, partners, assumptions, dataDate, answers, onAn
           </button>
           {!panelOpen && (
             <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400 lg:hidden">
-              {hourlySummary} ·{" "}
+              {hourlySummaryLabel} ·{" "}
               {fuelType === "lpg" ? "LPG" : "benzyna"} {fuel}% · prowizja {commission}% · {hours} h tyg.
             </p>
           )}
@@ -145,6 +147,11 @@ export function Results({ offers, partners, assumptions, dataDate, answers, onAn
                   <NumberField label="typowo" value={hourly} onChange={setHourly} highlight={needsHourly} small />
                   <NumberField label="do" value={hourlyHigh} onChange={setHourlyHigh} small />
                 </div>
+                {base.hourlyTurnoverEstimate && (
+                  <p role="note" className="mt-1 rounded-lg bg-amber-50 p-2 text-xs text-amber-900 dark:bg-amber-950 dark:text-amber-200">
+                    {COPY.hourlyEstimate}
+                  </p>
+                )}
               </fieldset>
               <div className="flex flex-col gap-2">
                 <span className="text-sm font-medium">Paliwo (% obrotu)</span>

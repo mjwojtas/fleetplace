@@ -45,7 +45,7 @@ Zmiany względem v1:
   - porównujemy z H: „✅ Mieścisz się w H h” albo „⚠ Potrzebujesz N h, czyli o N − H h więcej”.
 - Kolejność w obu trybach (zmienione 22.11.2026): zarobek miesięczny przy H godzinach, malejąco. Przy stałym H oferty mieszczące się w H i tak są na górze, bo dają co najmniej X.
 - Przy każdej ofercie na pierwszym planie: „Zarobisz [kwota] zł miesięcznie, pracując [H] h tygodniowo”, do tego zarobek na godzinę jazdy, a w trybie A godziny potrzebne do X.
-- Zarobek jako przedział (zatwierdzone 23.11.2026): gdy miasto ma zakres obrotu na godzinę (od–do), kwota i godziny do X pokazujemy jako przedział, a obok wartość „typowo”. Ranking i werdykt liczymy z wartości typowej. Zakresy startowe: Warszawa 45–56 zł/h (typowo 50), Kraków 48–65 zł/h (typowo 53); dolne granice to założenie ok. 10% poniżej wartości typowej.
+- Zarobek jako przedział (zatwierdzone 23.11.2026): gdy miasto ma zakres obrotu na godzinę (od–do), kwota i godziny do X pokazujemy jako przedział, a obok wartość „typowo”. Ranking i werdykt liczymy z wartości typowej. Zakresy startowe: Warszawa 45–56 zł/h (typowo 50), Kraków 48–65 zł/h (typowo 53), Trójmiasto jak Kraków, oznaczone jako szacunek, bo brak publicznego źródła dla Trójmiasta (18.12.2026); dolne granice to założenie ok. 10% poniżej wartości typowej.
 - Przy każdej ofercie: wynik, rozbicie kosztów, oznaczenia priorytetów, link do źródła, data weryfikacji, przycisk „Przejdź do partnera”.
 - Panel „Twoje założenia” (można zmienić): obrót na godzinę, paliwo (% obrotu, LPG / benzyna), prowizja aplikacji, godziny H.
 - Gdy nic nie pasuje: podpowiedź, który filtr poluzować.

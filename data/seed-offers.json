@@ -46,15 +46,16 @@
     },
     {
       "city": "trojmiasto",
-      "hourlyTurnover": null,
-      "hourlyTurnoverLow": null,
-      "hourlyTurnoverHigh": null,
+      "hourlyTurnover": 53,
+      "hourlyTurnoverLow": 48,
+      "hourlyTurnoverHigh": 65,
       "fuelPercent": 0.12,
       "appCommission": 0.25,
       "rideVatDefault": 0.08,
-      "sourceUrl": null,
-      "date": "2026-11-21",
-      "notes": "Nie znaleziono publicznego źródła obrotu na godzinę dla Trójmiasta. Do czasu znalezienia źródła kierowca musi wpisać wartość sam."
+      "sourceUrl": "https://agmertaxi.pl/blog/jak-zostac-kierowca-bolt/",
+      "date": "2026-12-18",
+      "notes": "ZAŁOŻENIE. Brak publicznego źródła obrotu na godzinę dla Trójmiasta (szukano 18.12.2026; zestawienie Flow Apps według województw nie obejmuje pomorskiego). AGMER TAXI (blog, zmieniony 14.12.2026) podaje dla Gdańska ten sam przedział zarobków co dla Krakowa: 9 000–13 000 zł brutto miesięcznie przy pełnym etacie. Dlatego przyjęto wartości Krakowa (typowo 53 zł/h, zakres 48–65 zł/h). To materiał marketingowy partnera, nie dane o Trójmieście. Interfejs oznacza tę wartość jako szacunek. Do zastąpienia, gdy znajdzie się źródło albo dane z rozmów z kierowcami.",
+      "hourlyTurnoverEstimate": true
     }
   ],
   "partners": [
