@@ -81,3 +81,17 @@ describe("filterOffers", () => {
     expect(multi.every(({ offer }) => offer.appsIncluded.length >= 2)).toBe(true);
   });
 });
+
+describe("contract terms (deposit, notice period, exit penalty)", () => {
+  it("every offer states contract terms or leaves them explicitly unknown (null)", () => {
+    for (const offer of seedData.offers) {
+      expect("noticeWeeks" in offer, offer.id).toBe(true);
+      expect("exitPenalty" in offer, offer.id).toBe(true);
+    }
+  });
+
+  it("rejects an invalid notice period", () => {
+    expect(validateOffer({ ...seedData.offers[0], noticeWeeks: -1 })).not.toEqual([]);
+    expect(validateOffer({ ...seedData.offers[0], noticeWeeks: 1.5 })).not.toEqual([]);
+  });
+});

@@ -235,3 +235,34 @@ export function verdictSentence(ranking: RankingResult, answers: DriverAnswers):
     .reduce((a, b) => (b.extraHours! < a.extraHours! ? b : a));
   return `Przy ${H} h tygodniowo żadna oferta nie da ${X} zł. Najbliżej: ${name(closest)}, potrzebujesz o ${formatHours(closest.extraHours!)} h więcej.`;
 }
+
+/** Contract terms shown on every offer card (hypothesis H3). Unknown values are said plainly. */
+export function contractTermRows(offer: {
+  deposit?: number | null;
+  noticeWeeks?: number | null;
+  exitPenalty?: boolean | null;
+  carType: string;
+}): { label: string; value: string; unknown: boolean }[] {
+  const unknown = "brak danych w źródle";
+  const deposit =
+    offer.deposit == null ? unknown : offer.deposit === 0 ? "bez kaucji" : `${formatInt(offer.deposit)} zł`;
+  const notice =
+    offer.noticeWeeks == null
+      ? unknown
+      : offer.noticeWeeks === 0
+        ? "bez okresu wypowiedzenia"
+        : offer.noticeWeeks === 1
+          ? "1 tydzień"
+          : `${offer.noticeWeeks} tyg.`;
+  const penalty = offer.exitPenalty == null ? unknown : offer.exitPenalty ? "tak, zapytaj o wysokość" : "bez kary";
+  return [
+    { label: "Kaucja", value: deposit, unknown: offer.deposit == null },
+    { label: "Okres wypowiedzenia", value: notice, unknown: offer.noticeWeeks == null },
+    { label: "Kara za odejście", value: penalty, unknown: offer.exitPenalty == null },
+  ];
+}
+
+export const CONTRACT_COPY = {
+  title: "Warunki umowy",
+  askHint: "Brakujące warunki potwierdź u partnera przed podpisaniem umowy.",
+};

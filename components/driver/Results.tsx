@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import { track } from "@/lib/analytics";
 import type { Assumptions, Offer } from "@/lib/calc";
 import {
+  CONTRACT_COPY,
+  contractTermRows,
   COPY,
   formatDate,
   formatHours,
@@ -498,6 +500,8 @@ function OfferCard({
         </ul>
       )}
 
+      <ContractTerms offer={offer} />
+
       {w && (
         <details className="text-sm">
           <summary className="cursor-pointer font-medium text-zinc-700 dark:text-zinc-300">
@@ -563,5 +567,24 @@ function Warning({ children }: { children: React.ReactNode }) {
     <p className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-950 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100">
       {children}
     </p>
+  );
+}
+
+function ContractTerms({ offer }: { offer: Offer }) {
+  const rows = contractTermRows(offer);
+  const anyUnknown = rows.some((r) => r.unknown);
+  return (
+    <div className="text-sm">
+      <p className="font-medium text-zinc-700 dark:text-zinc-300">{CONTRACT_COPY.title}</p>
+      <dl className="mt-1 grid grid-cols-[auto_1fr] gap-x-4 gap-y-0.5">
+        {rows.map((r) => (
+          <div key={r.label} className="contents">
+            <dt className="text-zinc-500">{r.label}</dt>
+            <dd className={r.unknown ? "text-zinc-400 italic" : "text-zinc-800 dark:text-zinc-200"}>{r.value}</dd>
+          </div>
+        ))}
+      </dl>
+      {anyUnknown && <p className="mt-1 text-xs text-zinc-500">{CONTRACT_COPY.askHint}</p>}
+    </div>
   );
 }
