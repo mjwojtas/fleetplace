@@ -28,7 +28,7 @@ Właściciel produktu prowadzi projekt od strony biznesowej i zatwierdza każdy 
 5. **Ranking:** kolejność rankingu zależy wyłącznie od warunków ofert. Promowanie wyświetla się w osobnym, oznaczonym bloku. Musi istnieć test, który to sprawdza.
 6. **Obliczenia:** cała logika z SPEC.md, rozdz. 4, w jednym module (`lib/calc.ts`) z testami jednostkowymi. Obowiązkowy test: wynik trybu A podstawiony do trybu B daje cel z dokładnością do 1 zł.
 7. **Dane ofert:** każda oferta ma `source_url` i `verified_at`. Nie wymyślaj danych partnerów. Jeśli czegoś brakuje, oznacz ofertę jako niepełną.
-8. **Baner demo** na każdej stronie: „Wersja demonstracyjna. Płatności są testowe.”
+8. **Baner demo** na każdej stronie: „Wersja demonstracyjna.” (zmiana 18.12.2026 na prośbę właściciela). Informacja, że płatności są testowe, ma być przy każdej płatności Stripe.
 
 ## Polecenia
 - uruchomienie lokalne: `npm run dev` (adres: http://localhost:3000)

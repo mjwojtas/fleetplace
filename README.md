@@ -5,13 +5,15 @@ w Polsce (Warszawa, Kraków, Trójmiasto). Kierowca porównuje oferty partnerów
 zarobku albo liczby godzin potrzebnych do osiągnięcia celu. Partnerzy zarządzają swoimi ofertami
 w osobnym panelu.
 
-> **Wersja demonstracyjna.** Projekt nie jest uruchomiony komercyjnie. Wszystkie płatności działają
-> w trybie testowym Stripe i nie są pobierane żadne prawdziwe opłaty.
+> **Wersja demonstracyjna.** Projekt nie jest uruchomiony komercyjnie. Płatności (gdy powstaną) będą
+> działać wyłącznie w trybie testowym Stripe i nie będą pobierane żadne prawdziwe opłaty.
 
 ## Status
 
-Wczesny etap prac. Gotowy jest szkielet aplikacji. Ścieżka kierowcy, panel partnera i testowe
-płatności powstają krok po kroku zgodnie ze specyfikacją.
+Przygotowanie do zamkniętego testu z kierowcami. Gotowe: ścieżka kierowcy (wywiad, ranking, werdykt),
+strona „Jak zacząć”, warunki umowy na kartach ofert, wersje PL / UA / EN, anonimowy pomiar lejka
+i ochrona hasłem. Panel partnera i testowe płatności powstają w kolejnych krokach.
+Wdrożenie: [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## Dokumentacja
 

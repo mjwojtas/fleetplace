@@ -1,17 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { track } from "@/lib/analytics";
 import type { Assumptions, City } from "@/lib/calc";
-import {
-  CAR_OPTIONS,
-  CITY_OPTIONS,
-  COPY,
-  HOURS_OPTIONS,
-  PRIORITY_LABELS,
-  QUESTIONS,
-  summarySentence,
-  TARGET_OPTIONS,
-} from "@/lib/copy";
+import { useDict } from "@/lib/LangContext";
 import type { CarChoice, LoadedOffer, Partner } from "@/lib/data";
 import { PRIORITIES, type DriverAnswers, type Priority } from "@/lib/ranking";
 import { Results } from "./Results";
@@ -39,11 +32,21 @@ const TOTAL_QUESTIONS = 5;
 
 /**
  * The driver path: intro -> 5 questions -> summary -> results.
- * Answers live only in this component's state: nothing is stored or sent anywhere.
+ * Answers live only in this component's state. Only anonymous funnel events are sent (lib/analytics.ts).
  */
 export function DriverFlow({ offers, partners, assumptions, dataDate }: DriverFlowProps) {
+  const t = useDict();
+  const { copy: COPY, questions: QUESTIONS } = t;
   const [step, setStep] = useState<Step>("intro");
   const [draft, setDraft] = useState<Draft>({ priorities: [] });
+
+  // Anonymous funnel events: which screen was reached, never the answers themselves (except the city).
+  useEffect(() => {
+    if (step === "intro") track("intro_view", { lang: t.lang });
+    else if (step === "summary") track("summary_view", { city: draft.city });
+    // results_view is sent by the Results screen.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step]);
 
   const answers: DriverAnswers | null =
     draft.city !== undefined && draft.hours !== undefined && draft.target !== undefined && draft.car !== undefined
@@ -57,6 +60,7 @@ export function DriverFlow({ offers, partners, assumptions, dataDate }: DriverFl
   };
 
   const choose = (patch: Partial<Draft>, next: Step) => {
+    if (typeof step === "number") track("question_answered", { step, city: patch.city ?? draft.city, lang: t.lang });
     setDraft((d) => ({ ...d, ...patch }));
     setStep(next);
   };
@@ -71,7 +75,20 @@ export function DriverFlow({ offers, partners, assumptions, dataDate }: DriverFl
             <strong className="font-semibold text-zinc-900 dark:text-zinc-100">{COPY.intro.disclaimerTitle}</strong>{" "}
             {COPY.intro.disclaimer}
           </aside>
-          <PrimaryButton onClick={() => setStep(1)}>{COPY.intro.start}</PrimaryButton>
+          <PrimaryButton
+            onClick={() => {
+              track("interview_start");
+              setStep(1);
+            }}
+          >
+            {COPY.intro.start}
+          </PrimaryButton>
+          <Link
+            href={t.lang === "pl" ? "/jak-zaczac" : `/jak-zaczac?lang=${t.lang}`}
+            className="text-center text-sm font-medium text-burgundy-700 underline underline-offset-4 dark:text-burgundy-400"
+          >
+            {COPY.intro.startGuideLink}
+          </Link>
         </div>
       </Screen>
     );
@@ -96,7 +113,7 @@ export function DriverFlow({ offers, partners, assumptions, dataDate }: DriverFl
       <Screen>
         <BackButton onClick={goBack} />
         <div className="flex flex-col gap-6 pt-4">
-          <p className="text-2xl font-medium leading-snug">{summarySentence(answers)}</p>
+          <p className="text-2xl font-medium leading-snug">{t.summarySentence(answers)}</p>
           <PrimaryButton onClick={() => setStep("results")}>{COPY.summaryButton}</PrimaryButton>
         </div>
       </Screen>
@@ -116,7 +133,7 @@ export function DriverFlow({ offers, partners, assumptions, dataDate }: DriverFl
 
       {step === 1 && (
         <Question title={QUESTIONS.city}>
-          {CITY_OPTIONS.map((o) => (
+          {t.cityOptions.map((o) => (
             <Tile key={o.value} selected={draft.city === o.value} onClick={() => choose({ city: o.value }, 2)}>
               {o.label}
             </Tile>
@@ -126,7 +143,7 @@ export function DriverFlow({ offers, partners, assumptions, dataDate }: DriverFl
 
       {step === 2 && (
         <Question title={QUESTIONS.hours}>
-          {HOURS_OPTIONS.map((o) => (
+          {t.hoursOptions.map((o) => (
             <Tile key={o.value} selected={draft.hours === o.value} onClick={() => choose({ hours: o.value }, 3)}>
               {o.label}
             </Tile>
@@ -136,7 +153,7 @@ export function DriverFlow({ offers, partners, assumptions, dataDate }: DriverFl
 
       {step === 3 && (
         <Question title={QUESTIONS.target} note={QUESTIONS.targetNote}>
-          {TARGET_OPTIONS.map((o) => (
+          {t.targetOptions.map((o) => (
             <Tile
               key={o.label}
               selected={draft.target === o.value}
@@ -150,7 +167,7 @@ export function DriverFlow({ offers, partners, assumptions, dataDate }: DriverFl
 
       {step === 4 && (
         <Question title={QUESTIONS.car}>
-          {CAR_OPTIONS.map((o) => (
+          {t.carOptions.map((o) => (
             <Tile key={o.value} selected={draft.car === o.value} onClick={() => choose({ car: o.value }, 5)}>
               {o.label}
             </Tile>
@@ -174,12 +191,19 @@ export function DriverFlow({ offers, partners, assumptions, dataDate }: DriverFl
                   }))
                 }
               >
-                {PRIORITY_LABELS[p]}
+                {t.priorityLabels[p]}
               </Tile>
             );
           })}
           <div className="pt-2">
-            <PrimaryButton onClick={() => setStep("summary")}>{COPY.next}</PrimaryButton>
+            <PrimaryButton
+              onClick={() => {
+                track("question_answered", { step: 5, city: draft.city });
+                setStep("summary");
+              }}
+            >
+              {COPY.next}
+            </PrimaryButton>
           </div>
         </Question>
       )}
@@ -204,13 +228,14 @@ function Question({ title, note, children }: { title: string; note?: string; chi
 }
 
 function BackButton({ onClick }: { onClick: () => void }) {
+  const { copy } = useDict();
   return (
     <button
       type="button"
       onClick={onClick}
       className="-ml-2 self-start rounded-lg px-2 py-2 text-sm font-medium text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800"
     >
-      ← {COPY.back}
+      ← {copy.back}
     </button>
   );
 }

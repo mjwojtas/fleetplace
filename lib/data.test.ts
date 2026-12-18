@@ -27,16 +27,22 @@ describe("seed data (data/seed-offers.json)", () => {
     }
   });
 
-  it("Tricity has no default hourly turnover, so results need driver input", () => {
+  it("Tricity hourly turnover is an estimate with a source, so results are computed but labelled", () => {
     const a = getAssumptions("trojmiasto");
-    expect(a.hourlyTurnover).toBeNull();
-    const tricity = loaded.offers.filter(({ offer }) => offer.city === "trojmiasto");
+    expect(a.hourlyTurnoverEstimate).toBe(true);
+    expect(a.sourceUrl).toMatch(/^https:\/\//);
+    expect(a.hourlyTurnover).toBeGreaterThan(0);
+    const tricity = loaded.offers.filter(({ offer, incomplete }) => offer.city === "trojmiasto" && !incomplete);
     expect(tricity.length).toBeGreaterThan(0);
     for (const { offer } of tricity) {
       const r = hoursForTarget(offer, a, 3000);
-      expect(r.flags.needsHourlyInput, offer.id).toBe(true);
-      expect(r.weeklyHours).toBeNull();
+      expect(r.flags.needsHourlyInput, offer.id).toBe(false);
     }
+  });
+
+  it("only Tricity uses an estimated hourly turnover", () => {
+    expect(getAssumptions("warszawa").hourlyTurnoverEstimate).toBeFalsy();
+    expect(getAssumptions("krakow").hourlyTurnoverEstimate).toBeFalsy();
   });
 
   it("rejects an offer with invalid data instead of loading it", () => {
@@ -73,5 +79,19 @@ describe("filterOffers", () => {
     const multi = filterOffers(offers, { city: "warszawa", car: "own", multiApp: true });
     expect(multi.length).toBeLessThan(all.length);
     expect(multi.every(({ offer }) => offer.appsIncluded.length >= 2)).toBe(true);
+  });
+});
+
+describe("contract terms (deposit, notice period, exit penalty)", () => {
+  it("every offer states contract terms or leaves them explicitly unknown (null)", () => {
+    for (const offer of seedData.offers) {
+      expect("noticeWeeks" in offer, offer.id).toBe(true);
+      expect("exitPenalty" in offer, offer.id).toBe(true);
+    }
+  });
+
+  it("rejects an invalid notice period", () => {
+    expect(validateOffer({ ...seedData.offers[0], noticeWeeks: -1 })).not.toEqual([]);
+    expect(validateOffer({ ...seedData.offers[0], noticeWeeks: 1.5 })).not.toEqual([]);
   });
 });

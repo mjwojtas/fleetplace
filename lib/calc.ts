@@ -79,6 +79,10 @@ export interface Offer {
   noFeeIdleWeek?: boolean | null;
   /** kaucja: deposit (PLN). */
   deposit?: number | null;
+  /** okres_wypowiedzenia: notice period in weeks; null = not stated in the source. */
+  noticeWeeks?: number | null;
+  /** kara_za_odejście: true = source mentions a penalty for leaving, false = source says no penalty, null = not stated. */
+  exitPenalty?: boolean | null;
   /** częstotliwość_wypłat */
   payoutFrequency?: PayoutFrequency | null;
   /** języki */
@@ -99,6 +103,8 @@ export interface Assumptions {
   hourlyTurnoverLow?: number | null;
   /** Upper bound of turnover per hour (PLN). The base value must lie within the range. */
   hourlyTurnoverHigh?: number | null;
+  /** True when the hourly turnover is an assumption without a city-specific public source; the UI labels it as an estimate. */
+  hourlyTurnoverEstimate?: boolean;
   /** paliwo_proc_domyślne: fuel cost as a fraction of turnover, "f". */
   fuelPercent: number;
   /** prowizja_aplikacji: app commission as a fraction of turnover, "c". */
@@ -238,6 +244,12 @@ export function validateOffer(offer: Offer): string[] {
   amount("Wynajem", offer.weeklyRent);
   amount("Kaucja", offer.deposit);
   amount("Opłata ze źródła", offer.feeQuotedAmount);
+  if (offer.noticeWeeks != null && (!Number.isInteger(offer.noticeWeeks) || offer.noticeWeeks < 0 || offer.noticeWeeks > 52)) {
+    errors.push(`Okres wypowiedzenia musi być liczbą tygodni od 0 do 52 (podano ${offer.noticeWeeks})`);
+  }
+  if (offer.exitPenalty != null && typeof offer.exitPenalty !== "boolean") {
+    errors.push("Kara za odejście musi być tak, nie albo brak danych");
+  }
 
   if (offer.feeQuotedPeriod != null && offer.feeQuotedPeriod !== "week" && offer.feeQuotedPeriod !== "month") {
     errors.push(`Nieznany okres opłaty: ${offer.feeQuotedPeriod}`);

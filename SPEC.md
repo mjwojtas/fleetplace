@@ -24,7 +24,7 @@ Zmiany względem v1:
   - żadnych prawdziwych przychodów od partnerów;
   - słowo „Bolt” nie pojawia się w nazwie, domenie ani logo;
   - wyłącznie dane z publicznych źródeł, żadnych wewnętrznych danych firm przewozowych;
-  - na każdej stronie stały baner: „Wersja demonstracyjna. Płatności są testowe.”
+  - na każdej stronie stały baner: „Wersja demonstracyjna.” (zmiana 18.12.2026); przy każdej płatności informacja, że jest testowa.
 
 ## 2. Ścieżka kierowcy (zatwierdzona 22.11.2026)
 **Krok 1. Wywiad: 5 pytań, jedno na ekran, odpowiedzi jako kafelki, pasek postępu 1/5, przycisk „Wstecz”, bez danych osobowych**
@@ -45,7 +45,7 @@ Zmiany względem v1:
   - porównujemy z H: „✅ Mieścisz się w H h” albo „⚠ Potrzebujesz N h, czyli o N − H h więcej”.
 - Kolejność w obu trybach (zmienione 22.11.2026): zarobek miesięczny przy H godzinach, malejąco. Przy stałym H oferty mieszczące się w H i tak są na górze, bo dają co najmniej X.
 - Przy każdej ofercie na pierwszym planie: „Zarobisz [kwota] zł miesięcznie, pracując [H] h tygodniowo”, do tego zarobek na godzinę jazdy, a w trybie A godziny potrzebne do X.
-- Zarobek jako przedział (zatwierdzone 23.11.2026): gdy miasto ma zakres obrotu na godzinę (od–do), kwota i godziny do X pokazujemy jako przedział, a obok wartość „typowo”. Ranking i werdykt liczymy z wartości typowej. Zakresy startowe: Warszawa 45–56 zł/h (typowo 50), Kraków 48–65 zł/h (typowo 53); dolne granice to założenie ok. 10% poniżej wartości typowej.
+- Zarobek jako przedział (zatwierdzone 23.11.2026): gdy miasto ma zakres obrotu na godzinę (od–do), kwota i godziny do X pokazujemy jako przedział, a obok wartość „typowo”. Ranking i werdykt liczymy z wartości typowej. Zakresy startowe: Warszawa 45–56 zł/h (typowo 50), Kraków 48–65 zł/h (typowo 53), Trójmiasto jak Kraków, oznaczone jako szacunek, bo brak publicznego źródła dla Trójmiasta (18.12.2026); dolne granice to założenie ok. 10% poniżej wartości typowej.
 - Przy każdej ofercie: wynik, rozbicie kosztów, oznaczenia priorytetów, link do źródła, data weryfikacji, przycisk „Przejdź do partnera”.
 - Panel „Twoje założenia” (można zmienić): obrót na godzinę, paliwo (% obrotu, LPG / benzyna), prowizja aplikacji, godziny H.
 - Gdy nic nie pasuje: podpowiedź, który filtr poluzować.
@@ -79,7 +79,7 @@ Zmiany względem v1:
 | Disclaimer, wynik (rozwijany, nad werdyktem) | „Od czego zależy Twój zarobek?”: **Obrót na godzinę:** miasto, pory i dni jazdy (wieczory, weekendy, wydarzenia), pogoda, Twoje doświadczenie i to, ile kursów przyjmujesz. **Liczba godzin**, które faktycznie przejeździsz. **Koszty:** prowizja aplikacji, VAT od przejazdów, opłaty partnera, wynajem auta, paliwo (LPG czy benzyna, spalanie Twojego auta). **Bonusy i napiwki:** mogą podnieść zarobek, ale ich nie wliczamy. **Podatek i ZUS:** nie odejmujemy, bo zależą od Twojej umowy i sytuacji. „Dlatego pokazujemy przedział, a nie dokładną kwotę. Warunki zawsze potwierdź u partnera.” |
 | Zarobek jako przedział | „Zarobisz [od]–[do] zł miesięcznie, pracując [H] h tygodniowo”, pod spodem „typowo [kwota] zł”; w trybie A dodatkowo „Zależnie od obrotu na godzinę: [od]–[do] h.” |
 | Opłata miesięczna w źródle | „[kwota] zł/mies. (≈ [kwota tygodniowa] zł/tydz.)”, np. „50 zł/mies. (≈ 11,54 zł/tydz.)” |
-| Wprowadzenie, tytuł *(propozycja, krok 3)* | „Znajdź partnera flotowego, który się opłaca” |
+| Wprowadzenie, tytuł *(propozycja, krok 3)* | „Znajdź partnera flotowego, który Tobie się opłaca!” |
 | Wprowadzenie, tekst *(propozycja)* | „Odpowiedz na 5 krótkich pytań. Porównamy oferty partnerów w Twoim mieście i pokażemy, ile zarobisz albo ile musisz jeździć. Nie pytamy o imię, telefon ani e-mail.” |
 | Podsumowanie, tryb B *(propozycja)* | „Szukamy partnera dla kierowcy z [miasta], który chce sprawdzić, ile zarobi, jeżdżąc około [H] godzin tygodniowo [autem].” |
 | Brak obrotu na godzinę *(propozycja)* | „Nie mamy publicznego źródła obrotu na godzinę dla tego miasta. Wpisz w „Twoich założeniach”, ile średnio płacą pasażerowie za godzinę jazdy, a policzymy wynik.” |
