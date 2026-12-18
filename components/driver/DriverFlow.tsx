@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { track } from "@/lib/analytics";
 import type { Assumptions, City } from "@/lib/calc";
@@ -89,6 +90,12 @@ export function DriverFlow({ offers, partners, assumptions, dataDate }: DriverFl
           >
             {COPY.intro.start}
           </PrimaryButton>
+          <Link
+            href="/jak-zaczac"
+            className="text-center text-sm font-medium text-burgundy-700 underline underline-offset-4 dark:text-burgundy-400"
+          >
+            {COPY.intro.startGuideLink}
+          </Link>
         </div>
       </Screen>
     );
