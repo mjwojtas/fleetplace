@@ -2,4 +2,4 @@
 export const SITE_NAME = "FleetPlace";
 
 // Required on every page (CLAUDE.md rule 8, SPEC.md section 1).
-export const DEMO_BANNER_TEXT = "Wersja demonstracyjna. Płatności są testowe.";
+export const DEMO_BANNER_TEXT = "Wersja demonstracyjna.";

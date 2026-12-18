@@ -24,7 +24,7 @@ Zmiany względem v1:
   - żadnych prawdziwych przychodów od partnerów;
   - słowo „Bolt” nie pojawia się w nazwie, domenie ani logo;
   - wyłącznie dane z publicznych źródeł, żadnych wewnętrznych danych firm przewozowych;
-  - na każdej stronie stały baner: „Wersja demonstracyjna. Płatności są testowe.”
+  - na każdej stronie stały baner: „Wersja demonstracyjna.” (zmiana 18.12.2026); przy każdej płatności informacja, że jest testowa.
 
 ## 2. Ścieżka kierowcy (zatwierdzona 22.11.2026)
 **Krok 1. Wywiad: 5 pytań, jedno na ekran, odpowiedzi jako kafelki, pasek postępu 1/5, przycisk „Wstecz”, bez danych osobowych**
