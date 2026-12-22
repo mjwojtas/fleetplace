@@ -12,10 +12,10 @@ export const COPY = {
   intro: {
     title: "Znajdź partnera flotowego, który Tobie się opłaca!",
     body:
-      "Odpowiedz na 5 krótkich pytań. Porównamy oferty partnerów w Twoim mieście i pokażemy, ile zarobisz albo ile musisz jeździć. Nie pytamy o imię, telefon ani e-mail.",
+      "5 pytań i ranking ofert z Twojego miasta, dopasowanych do Ciebie.",
     start: "Zaczynamy",
-    startGuideLink: "Dopiero zaczynasz? Sprawdź, jakie dokumenty są potrzebne",
-    disclaimerTitle: "Pokażemy szacunek, nie obietnicę.",
+    startGuideLink: "Dopiero zaczynasz? Zobacz, jak zacząć",
+    note: "Pokażemy szacunek, nie obietnicę.",
     disclaimer:
       "Twój zarobek zależy przede wszystkim od tego, ile pasażerowie zapłacą Ci za godzinę jazdy (miasto, pory i dni jazdy, ruch), oraz od kosztów: prowizji aplikacji, opłat partnera, auta i paliwa. Kwoty traktuj jako rząd wielkości.",
   },

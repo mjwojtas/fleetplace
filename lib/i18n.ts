@@ -32,7 +32,7 @@ export interface Dict {
       body: string;
       start: string;
       startGuideLink: string;
-      disclaimerTitle: string;
+      note: string;
       disclaimer: string;
     };
     earningsFactors: { title: string; items: ReadonlyArray<readonly [string, string]>; closing: string };
@@ -293,10 +293,10 @@ export const UK: Dict = {
     intro: {
       title: "Знайдіть флотового партнера, з яким вигідно саме вам!",
       body:
-        "Дайте відповідь на 5 коротких запитань. Ми порівняємо пропозиції партнерів у вашому місті та покажемо, скільки ви заробите або скільки потрібно їздити. Ми не питаємо імені, телефону чи e-mail.",
+        "5 запитань і рейтинг пропозицій у вашому місті, підібраних саме для вас.",
       start: "Почати",
-      startGuideLink: "Тільки починаєте? Перевірте, які документи потрібні",
-      disclaimerTitle: "Ми показуємо оцінку, а не обіцянку.",
+      startGuideLink: "Тільки починаєте? Дізнайтеся, як почати",
+      note: "Ми показуємо оцінку, а не обіцянку.",
       disclaimer:
         "Ваш заробіток залежить передусім від того, скільки пасажири заплатять вам за годину їзди (місто, час і дні, трафік), а також від витрат: комісії застосунку, плати партнеру, авто й пального. Сприймайте суми як порядок величини.",
     },
@@ -521,10 +521,10 @@ export const EN: Dict = {
     intro: {
       title: "Find a fleet partner that pays off for you!",
       body:
-        "Answer 5 short questions. We compare partner offers in your city and show how much you will earn or how many hours you need to drive. We do not ask for your name, phone or e-mail.",
+        "5 questions and a ranking of offers in your city, matched to you.",
       start: "Start",
-      startGuideLink: "Just starting? Check which documents you need",
-      disclaimerTitle: "This is an estimate, not a promise.",
+      startGuideLink: "Just starting? See how to begin",
+      note: "This is an estimate, not a promise.",
       disclaimer:
         "Your earnings depend mostly on how much passengers pay you per hour of driving (city, times and days, traffic) and on costs: app commission, partner fees, car and fuel. Treat the amounts as an order of magnitude.",
     },
