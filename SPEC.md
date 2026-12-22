@@ -80,7 +80,7 @@ Zmiany względem v1:
 | Zarobek jako przedział | „Zarobisz [od]–[do] zł miesięcznie, pracując [H] h tygodniowo”, pod spodem „typowo [kwota] zł”; w trybie A dodatkowo „Zależnie od obrotu na godzinę: [od]–[do] h.” |
 | Opłata miesięczna w źródle | „[kwota] zł/mies. (≈ [kwota tygodniowa] zł/tydz.)”, np. „50 zł/mies. (≈ 11,54 zł/tydz.)” |
 | Wprowadzenie, tytuł *(propozycja, krok 3)* | „Znajdź partnera flotowego, który Tobie się opłaca!” |
-| Wprowadzenie, tekst | „5 pytań i ranking ofert z Twojego miasta, dopasowanych do Ciebie. Bez imienia, telefonu i e-maila.” |
+| Wprowadzenie, tekst | „5 pytań i ranking ofert z Twojego miasta, dopasowanych do Ciebie.” |
 | Podsumowanie, tryb B *(propozycja)* | „Szukamy partnera dla kierowcy z [miasta], który chce sprawdzić, ile zarobi, jeżdżąc około [H] godzin tygodniowo [autem].” |
 | Brak obrotu na godzinę *(propozycja)* | „Nie mamy publicznego źródła obrotu na godzinę dla tego miasta. Wpisz w „Twoich założeniach”, ile średnio płacą pasażerowie za godzinę jazdy, a policzymy wynik.” |
 | VAT założony *(propozycja)* | „Oferta nie podaje VAT od przejazdów, przyjęliśmy 8%.” |

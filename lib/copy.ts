@@ -12,7 +12,7 @@ export const COPY = {
   intro: {
     title: "Znajdź partnera flotowego, który Tobie się opłaca!",
     body:
-      "5 pytań i ranking ofert z Twojego miasta, dopasowanych do Ciebie. Bez imienia, telefonu i e-maila.",
+      "5 pytań i ranking ofert z Twojego miasta, dopasowanych do Ciebie.",
     start: "Zaczynamy",
     startGuideLink: "Dopiero zaczynasz? Zobacz, jak zacząć",
     note: "Pokażemy szacunek, nie obietnicę.",
