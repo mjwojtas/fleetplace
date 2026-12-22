@@ -15,7 +15,9 @@
       "partnersWithoutTerms": "Partnerzy znalezieni w tych miastach, którzy nie publikują żadnych cen. Nie trafiają do rankingu.",
       "hourlyTurnoverLow": "Dolna granica obrotu na godzinę (PLN) do pokazania zarobku jako przedziału. null = brak przedziału.",
       "hourlyTurnoverHigh": "Górna granica obrotu na godzinę (PLN). Wartość bazowa hourlyTurnover musi mieścić się w przedziale."
-    }
+    },
+    "verifiedAt": "2026-12-18",
+    "verificationNote": "18.12.2026: ponownie pobrano źródło każdej oferty i porównano kwoty z danymi. Zmiany opisano w polu notes ('Weryfikacja 18.12.2026'). Pozostałe oferty bez zmian."
   },
   "assumptions": [
     {
@@ -44,15 +46,16 @@
     },
     {
       "city": "trojmiasto",
-      "hourlyTurnover": null,
-      "hourlyTurnoverLow": null,
-      "hourlyTurnoverHigh": null,
+      "hourlyTurnover": 53,
+      "hourlyTurnoverLow": 48,
+      "hourlyTurnoverHigh": 65,
       "fuelPercent": 0.12,
       "appCommission": 0.25,
       "rideVatDefault": 0.08,
-      "sourceUrl": null,
-      "date": "2026-11-21",
-      "notes": "Nie znaleziono publicznego źródła obrotu na godzinę dla Trójmiasta. Do czasu znalezienia źródła kierowca musi wpisać wartość sam."
+      "sourceUrl": "https://agmertaxi.pl/blog/jak-zostac-kierowca-bolt/",
+      "date": "2026-12-18",
+      "notes": "ZAŁOŻENIE. Brak publicznego źródła obrotu na godzinę dla Trójmiasta (szukano 18.12.2026; zestawienie Flow Apps według województw nie obejmuje pomorskiego). AGMER TAXI (blog, zmieniony 14.12.2026) podaje dla Gdańska ten sam przedział zarobków co dla Krakowa: 9 000–13 000 zł brutto miesięcznie przy pełnym etacie. Dlatego przyjęto wartości Krakowa (typowo 53 zł/h, zakres 48–65 zł/h). To materiał marketingowy partnera, nie dane o Trójmieście. Interfejs oznacza tę wartość jako szacunek. Do zastąpienia, gdy znajdzie się źródło albo dane z rozmów z kierowcami.",
+      "hourlyTurnoverEstimate": true
     }
   ],
   "partners": [
@@ -589,9 +592,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://wynajemtaxi.pl/",
-      "verifiedAt": "2026-11-21",
+      "verifiedAt": "2026-12-18",
       "notes": "Strona podaje '49 zł + 1,5% – tydzień' oraz '120 zł – tydzień'. Niejasne, czy to cennik dla kierowców, czy dla właścicieli aut. Do weryfikacji telefonicznej.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "wynajemtaxi-own-fixed",
@@ -616,9 +621,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://wynajemtaxi.pl/",
-      "verifiedAt": "2026-11-21",
+      "verifiedAt": "2026-12-18",
       "notes": "Patrz uwaga do oferty 49 zł + 1,5%.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "fobest-own-percent",
@@ -642,9 +649,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://fobest.pl/partner-rozliczeniowy-taxi/",
-      "verifiedAt": "2026-11-21",
+      "verifiedAt": "2026-12-18",
       "notes": "9% od obrotu tygodniowo + opłata administracyjna 170 zł/mies. (przeliczone na tydzień: 170 ÷ 4,33 = 39,23 zł). Jednorazowo 60 zł za oklejenie. Zwrot 10% wartości faktur związanych z autem.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "fobest-rental-corolla",
@@ -668,9 +677,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://fobest.pl/flota/",
-      "verifiedAt": "2026-11-21",
+      "verifiedAt": "2026-12-18",
       "notes": "Stałe rozliczenie 99 zł/tydz. (opisane jako 'UBER') + Toyota Corolla Hybrid 850–900 zł/tydz. Program zniżek obniża wynajem nawet o 750 zł/tydz. przy odpowiedniej liczbie kursów; tu cena bazowa bez zniżek.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "majami24-split-shift",
@@ -691,26 +702,28 @@
         "uber",
         "bolt"
       ],
-      "deposit": null,
+      "deposit": 0,
       "payoutFrequency": null,
       "sourceUrl": "https://majami24.pl/",
-      "verifiedAt": "2026-11-21",
-      "notes": "'50% obrotu z aplikacji Bolt', praca zmianowa: 'auto i paliwo za 0 zł'. Założenie: 50% liczone od kwoty po prowizji aplikacji. Auto za 0 zł przy ponad 350 przejazdach tygodniowo łącznie (zmiana).",
-      "noFeeIdleWeek": null
+      "verifiedAt": "2026-12-18",
+      "notes": "'50% obrotu z aplikacji Bolt', praca zmianowa: 'auto i paliwo za 0 zł'. Założenie: 50% liczone od kwoty po prowizji aplikacji. Auto za 0 zł przy ponad 350 przejazdach tygodniowo łącznie (zmiana). Weryfikacja 18.12.2026: bez zmian (50% od zarobku netto, auto i paliwo 0 zł, bez kaucji). Strona dodaje 5 zł za każdy kurs po 10 przejazdach (bonus, nie wliczamy). Strona: praca zmianowa bez kaucji i depozytu.",
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "majami24-rental-corolla",
       "partnerId": "majami24",
       "city": "warszawa",
       "settlementType": "fixed",
-      "weeklyFee": 0,
-      "feeQuotedAmount": 0,
+      "weeklyFee": 129,
+      "feeQuotedAmount": 129,
       "feeQuotedPeriod": "week",
       "percent": null,
       "feeBase": null,
       "carType": "rental",
       "fuelIncluded": false,
-      "weeklyRent": 300,
+      "weeklyRent": 900,
       "driverShare": null,
       "rideVatRate": null,
       "appsIncluded": [
@@ -720,9 +733,11 @@
       "deposit": null,
       "payoutFrequency": null,
       "sourceUrl": "https://majami24.pl/",
-      "verifiedAt": "2026-11-21",
-      "notes": "Toyota Corolla 2026 'od 300 zł / tydzień', '0 zł za rozliczenie'. Cena 'od' — warunki ceny do weryfikacji.",
-      "noFeeIdleWeek": null
+      "verifiedAt": "2026-12-18",
+      "notes": "Toyota Corolla 2026 'od 300 zł / tydzień', '0 zł za rozliczenie'. Cena 'od' — warunki ceny do weryfikacji. Weryfikacja 18.12.2026: cennik zależny od liczby kursów: 900 zł (0–99 kursów), 700 zł (100–139), 500 zł (140–179), 300 zł (180+) tygodniowo, do tego 129 zł za rozliczenie. Przyjęto cenę bazową 900 zł i opłatę 129 zł (wcześniej 300 zł i 0 zł). Strona podaje też 'Rozliczenie 0 zł i 0% przy spełnieniu odpowiednich warunków' (warunki niepodane).",
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "nova-own",
@@ -747,10 +762,12 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://nova-partner.pl/praca-kierowca-taxi-warszawa/",
-      "verifiedAt": "2026-11-21",
+      "verifiedAt": "2026-12-18",
       "notes": "'Dostęp do wszystkich aplikacji 60 zł / tydzień'. Wypłata w każdy wtorek. Aktualizacja 22.11.2026: strona główna nazywa 60 zł/tydz. 'opłatą zgłoszeniową'. Wynajem: Chevrolet Cruze 450, Prius II 550, Prius 30 650, Auris 750, Prius+ 800, Corolla 2020 850 zł/tydz.; kaucja równa tygodniowemu czynszowi. Lista miast niespójna: opis strony wymienia Gdańsk, treść strony nie.",
       "noFeeIdleWeek": null,
-      "conflicting": true
+      "conflicting": true,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "nova-rental",
@@ -772,13 +789,15 @@
         "bolt",
         "freenow"
       ],
-      "deposit": null,
+      "deposit": 450,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://nova-partner.pl/praca-kierowca-taxi-warszawa/",
-      "verifiedAt": "2026-11-21",
-      "notes": "Wynajem 'od 450 zł/tydz.'. Na stronie głównej kaucje 550–850 zł zależnie od auta; kaucja dla auta za 450 zł nieznana. Aktualizacja 22.11.2026: strona główna nazywa 60 zł/tydz. 'opłatą zgłoszeniową'. Wynajem: Chevrolet Cruze 450, Prius II 550, Prius 30 650, Auris 750, Prius+ 800, Corolla 2020 850 zł/tydz.; kaucja równa tygodniowemu czynszowi. Lista miast niespójna: opis strony wymienia Gdańsk, treść strony nie.",
+      "verifiedAt": "2026-12-18",
+      "notes": "Wynajem 'od 450 zł/tydz.'. Na stronie głównej kaucje 550–850 zł zależnie od auta; kaucja dla auta za 450 zł nieznana. Aktualizacja 22.11.2026: strona główna nazywa 60 zł/tydz. 'opłatą zgłoszeniową'. Wynajem: Chevrolet Cruze 450, Prius II 550, Prius 30 650, Auris 750, Prius+ 800, Corolla 2020 850 zł/tydz.; kaucja równa tygodniowemu czynszowi. Lista miast niespójna: opis strony wymienia Gdańsk, treść strony nie. Kaucja przyjęta jako równowartość tygodniowego czynszu za najtańsze auto (450 zł), zgodnie z zasadą ze strony.",
       "noFeeIdleWeek": null,
-      "conflicting": true
+      "conflicting": true,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "cashpartner-own",
@@ -803,9 +822,11 @@
       "deposit": null,
       "payoutFrequency": null,
       "sourceUrl": "https://cashpartner.pl/",
-      "verifiedAt": "2026-11-21",
-      "notes": "Sprzeczne informacje na stronie: 'Stała opłata partnerska: 149 zł tygodniowo' oraz w FAQ '100 zł plus potrącenie VAT i prowizja'. Do weryfikacji.",
-      "noFeeIdleWeek": null
+      "verifiedAt": "2026-12-18",
+      "notes": "Sprzeczne informacje na stronie: 'Stała opłata partnerska: 149 zł tygodniowo' oraz w FAQ '100 zł plus potrącenie VAT i prowizja'. Do weryfikacji. Weryfikacja 18.12.2026: strona podaje już spójnie 149 zł tygodniowo (także w FAQ); wynajem liczony osobno.",
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "mowj-bolt-only",
@@ -828,9 +849,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://mowj.pl/blog/ile-zarabia-kierowca-bolta/",
-      "verifiedAt": "2026-11-21",
+      "verifiedAt": "2026-12-18",
       "notes": "30 zł tygodniowo za rozliczenie jednej aplikacji.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "mowj-all-apps",
@@ -855,9 +878,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://mowj.pl/blog/ile-zarabia-kierowca-bolta/",
-      "verifiedAt": "2026-11-21",
+      "verifiedAt": "2026-12-18",
       "notes": "50 zł tygodniowo za rozliczenie wszystkich aplikacji.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "agmer-own",
@@ -882,9 +907,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://agmertaxi.pl/",
-      "verifiedAt": "2026-11-21",
+      "verifiedAt": "2026-12-18",
       "notes": "'Prosta opłata: 29 zł i 1% od obrotu'. Na stronie także: 'Doliczana jest opłata rozliczeniowa: 2,50 zł za każde 100 zł obrotu' — niejasne, czy dotyczy tej oferty (to dodatkowe 2,5%). Do weryfikacji.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "agmer-split-fleet",
@@ -907,9 +934,11 @@
       "deposit": 650,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://agmertaxi.pl/",
-      "verifiedAt": "2026-11-21",
+      "verifiedAt": "2026-12-18",
       "notes": "55% z obrotu (Bolt) przy aucie flotowym; 'Auto na wyłączność za 150 zł tygodniowo', kaucja 650 zł (lub 3 × 300 zł). Niejasne, czy 150 zł dolicza się do modelu 55% i kto płaci paliwo. Do weryfikacji.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "agora-own",
@@ -934,9 +963,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://www.agoralogistics.pl/partner",
-      "verifiedAt": "2026-11-21",
+      "verifiedAt": "2026-12-18",
       "notes": "'Prowizja: 80 zł / 3 aplikacje', 100 zł ze zgłoszeniem taksometru. Okres nie podany wprost; zestawienie co poniedziałek, przelew we wtorek, więc przyjęto tydzień.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "agora-rental",
@@ -961,9 +992,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://www.agoralogistics.pl/partner",
-      "verifiedAt": "2026-11-21",
+      "verifiedAt": "2026-12-18",
       "notes": "Wynajem 'od 500 zł / tydzień'. Założenie: opłata 80 zł obowiązuje też przy wynajmie.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "flowapps-own",
@@ -988,10 +1021,12 @@
       "deposit": null,
       "payoutFrequency": null,
       "sourceUrl": "https://flowapps.pl/praca/kierowca-bolt/krakow/",
-      "verifiedAt": "2026-11-21",
+      "verifiedAt": "2026-12-18",
       "notes": "Strona krakowska: 'tylko 50 zł miesięcznie*' (przeliczone: 50 ÷ 4,33 = 11,54 zł/tydz.). Strona o Uberze tego partnera podaje '50 zł za rozliczenie' — możliwe, że tygodniowo. Sprzeczność do weryfikacji. Aktualizacja 22.11.2026: strona wynajmu (flowapps.pl/wynajem-samochodow) podaje 'jedną opłatę za rozliczenie pakietu aplikacji – tylko 50 zł' (bez okresu) oraz ceny wynajmu od 550 zł (Skoda Fabia IV), 700 zł (Corolla hybryda), 750 zł (Corolla hybryda + LPG) tygodniowo.",
       "noFeeIdleWeek": null,
-      "conflicting": true
+      "conflicting": true,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "flowapps-rental",
@@ -1016,10 +1051,12 @@
       "deposit": null,
       "payoutFrequency": null,
       "sourceUrl": "https://flowapps.pl/praca/kierowca-bolt/krakow/",
-      "verifiedAt": "2026-11-21",
+      "verifiedAt": "2026-12-18",
       "notes": "Wynajem 'już od 530 zł tygodniowo'. Opłata jak w ofercie z własnym autem (do weryfikacji). Aktualizacja 22.11.2026: strona wynajmu (flowapps.pl/wynajem-samochodow) podaje 'jedną opłatę za rozliczenie pakietu aplikacji – tylko 50 zł' (bez okresu) oraz ceny wynajmu od 550 zł (Skoda Fabia IV), 700 zł (Corolla hybryda), 750 zł (Corolla hybryda + LPG) tygodniowo.",
       "noFeeIdleWeek": null,
-      "conflicting": true
+      "conflicting": true,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "eres-split-shift",
@@ -1044,9 +1081,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://eres-partner.pl/en/praca-bolt-krakow/",
-      "verifiedAt": "2026-11-21",
-      "notes": "Udział zależy od akceptacji kursów: 55% (>95%), 50% (75–94%), 45% (<75%). Przyjęto 50%. W systemie zmianowym partner tankuje, ubezpiecza i serwisuje auto.",
-      "noFeeIdleWeek": null
+      "verifiedAt": "2026-12-18",
+      "notes": "Udział zależy od akceptacji kursów: 55% (>95%), 50% (75–94%), 45% (<75%). Przyjęto 50%. W systemie zmianowym partner tankuje, ubezpiecza i serwisuje auto. Weryfikacja 18.12.2026: angielska strona dla Krakowa nadal podaje 55% / 50% / 45% zależnie od akceptacji.",
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "eres-own",
@@ -1071,10 +1110,12 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://eres-partner.pl/rozliczenia/",
-      "verifiedAt": "2026-11-22",
-      "notes": "'Obsługa rozliczeń to jedna opłata 3% obrotu', 'Bez kwot stałych i progów', rozliczenie i wypłata co tydzień. Tak samo podaje uberkrakow.pl (MB TAXI sp. z o.o., rozliczenia przez ERES): '3%', '0 zł stałych opłat'. Sprzeczność: 21.11.2026 zapisano z innej strony ERES, że powyżej 3000 zł obrotu tygodniowo nie ma prowizji. Nie podano, czy 3% liczone od obrotu brutto, ani czy obejmuje tydzień bez jazdy.",
+      "verifiedAt": "2026-12-18",
+      "notes": "'Obsługa rozliczeń to jedna opłata 3% obrotu', 'Bez kwot stałych i progów', rozliczenie i wypłata co tydzień. Tak samo podaje uberkrakow.pl (MB TAXI sp. z o.o., rozliczenia przez ERES): '3%', '0 zł stałych opłat'. Sprzeczność: 21.11.2026 zapisano z innej strony ERES, że powyżej 3000 zł obrotu tygodniowo nie ma prowizji. Nie podano, czy 3% liczone od obrotu brutto, ani czy obejmuje tydzień bez jazdy. Weryfikacja 18.12.2026: strona /rozliczenia/ potwierdza 3% obrotu, 'bez kwot stałych i progów', obejmuje też kasę fiskalną. Angielska strona dla Krakowa nadal pisze o braku opłaty powyżej 3000 zł obrotu tygodniowo: sprzeczność między wersjami językowymi.",
       "noFeeIdleWeek": null,
-      "conflicting": true
+      "conflicting": true,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "carsar-own",
@@ -1099,9 +1140,11 @@
       "deposit": null,
       "payoutFrequency": null,
       "sourceUrl": "https://carsar.pl/",
-      "verifiedAt": "2026-11-21",
+      "verifiedAt": "2026-12-18",
       "notes": "Koszty: 'opłata tygodniowa za rozliczenie aplikacji oraz 8% podatku VAT od przejazdu'. Kwota opłaty nie podana — oferta niepełna.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "gocab-own",
@@ -1126,18 +1169,20 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://gocab.pl/",
-      "verifiedAt": "2026-11-21",
-      "notes": "'75 zł i nawet 0% VAT za rozliczenie'. 0 zł w tygodniach bez przejazdów. Dane z opisu w wyszukiwarce — strona nie dała się pobrać. Warunki '0% VAT' do weryfikacji.",
-      "noFeeIdleWeek": true
+      "verifiedAt": "2026-12-18",
+      "notes": "'75 zł i nawet 0% VAT za rozliczenie'. 0 zł w tygodniach bez przejazdów. Dane z opisu w wyszukiwarce — strona nie dała się pobrać. Warunki '0% VAT' do weryfikacji. Weryfikacja 18.12.2026: strona pobrana: '75 zł za rozliczenie i 0% prowizji od obrotu', 'nawet 0% VAT za rozliczenie' (warunki bonusu niepodane). Strona nie wspomina o braku opłaty w tygodniu bez jazdy, więc to pole wyczyszczono.",
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "onlygo-own",
       "partnerId": "onlygo",
       "city": "trojmiasto",
       "settlementType": "fixed",
-      "weeklyFee": 60,
-      "feeQuotedAmount": 60,
-      "feeQuotedPeriod": "week",
+      "weeklyFee": null,
+      "feeQuotedAmount": null,
+      "feeQuotedPeriod": null,
       "percent": null,
       "feeBase": null,
       "carType": "own",
@@ -1153,9 +1198,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://onlygo.pl/gdzie-zatrudniamy/gdansk",
-      "verifiedAt": "2026-11-21",
-      "notes": "'60 zł tygodniowo. Kwota ta pobierana jest tylko wówczas, gdy pracujesz'.",
-      "noFeeIdleWeek": true
+      "verifiedAt": "2026-12-18",
+      "notes": "'60 zł tygodniowo. Kwota ta pobierana jest tylko wówczas, gdy pracujesz'. Weryfikacja 18.12.2026: strona partnera jest wyłączona ('This website has been disabled'). Ostatnio znane warunki z 21.11.2026: 60 zł tygodniowo, tylko w tygodniach z jazdą. Bez aktualnego źródła oferta oznaczona jako niepełna.",
+      "noFeeIdleWeek": true,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "grovee-own",
@@ -1180,9 +1227,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://groveedrive.com/",
-      "verifiedAt": "2026-11-21",
+      "verifiedAt": "2026-12-18",
       "notes": "'Obsługa floty 60 zł / tydz.' — niejasne, czy dotyczy też własnego auta. VAT: '5% VAT netto' od przychodu netto (przyjęto 5% obrotu, do weryfikacji). Zwrot do 11,5% VAT z faktur.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "grovee-rental-prius3",
@@ -1207,9 +1256,11 @@
       "deposit": 600,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://groveedrive.com/",
-      "verifiedAt": "2026-11-21",
+      "verifiedAt": "2026-12-18",
       "notes": "Toyota Prius III (2010–2015) 600 zł/tydz., kaucja 600 zł. Hybryda z LPG. Także Prius II 500–550, Auris 700, Corolla 800 zł/tydz.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "maxdrive-own",
@@ -1234,9 +1285,11 @@
       "deposit": null,
       "payoutFrequency": null,
       "sourceUrl": "https://maxdrive.pl/",
-      "verifiedAt": "2026-11-21",
-      "notes": "Strona nie podaje cen — oferta niepełna.",
-      "noFeeIdleWeek": null
+      "verifiedAt": "2026-12-18",
+      "notes": "Strona nie podaje cen — oferta niepełna. Weryfikacja 18.12.2026: strona podaje '70% zarobków trafia do Ciebie, 30% na pokrycie kosztów' oraz wynajem Skody Fabii za 640 zł/tydz. Nie wiadomo, od czego liczone 70% ani czy dotyczy własnego auta; oferta pozostaje niepełna.",
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "3mdrivers-own",
@@ -1260,9 +1313,11 @@
       "deposit": null,
       "payoutFrequency": null,
       "sourceUrl": "https://3mdrivers.pl/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "Strona nie podaje opłat ('Szczegóły przedstawiamy podczas wdrożenia'). Wynajem: tylko Toyota Corolla Hybrid + LPG, cena nie podana. Wypłaty co tydzień. Także na liście partnerów Ubera (Trójmiasto). Oferta niepełna.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "eres-own-trojmiasto",
@@ -1287,9 +1342,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://eres-partner.pl/gdynia/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "Strona dla Gdyni: '3% obrotu', bez opłaty stałej, wypłaty co tydzień. Strona /rozliczenia/: 'w każdym mieście w Polsce'.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "flowapps-own-warszawa",
@@ -1314,10 +1371,12 @@
       "deposit": null,
       "payoutFrequency": null,
       "sourceUrl": "https://flowapps.pl/praca/kierowca-bolt/warszawa/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "Strona warszawska (zm. 20.11.2026): 'Rozliczenie kilku aplikacji tylko 50zł!', 'tylko 50 zł miesięcznie*'. Strona wynajmu podaje '50 zł' za rozliczenie bez okresu. Sprzeczność okresu do weryfikacji.",
       "noFeeIdleWeek": null,
-      "conflicting": true
+      "conflicting": true,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "flowapps-rental-warszawa",
@@ -1342,10 +1401,12 @@
       "deposit": null,
       "payoutFrequency": null,
       "sourceUrl": "https://flowapps.pl/wynajem-samochodow/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "Toyota Corolla hybryda + LPG 750 zł/tydz. (także Corolla bez LPG 700 zł, Skoda Fabia IV 550 zł). Strona warszawska podaje 'już od 530 zł tygodniowo', strona wynajmu najniżej 550 zł. Opłata za rozliczenie jak przy własnym aucie (50 zł/mies., sprzeczność okresu). Kaucja: kwota nie podana.",
       "noFeeIdleWeek": null,
-      "conflicting": true
+      "conflicting": true,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "evelstar-own-warszawa",
@@ -1370,10 +1431,12 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://evelstar.com/praca-taxi/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "Strona: 'płacisz tylko 50 zł + 1% od obrotu brutto' za wszystkie aplikacje taxi; wypłaty co tydzień. Sprzeczność: regulamin (evelstar.com/docs/zasady_wspolpracy.pdf, §4.1) podaje dwie alternatywy: '50,00 zł za rozliczenie' albo '1% od obrotu brutto', bez wskazania, która obowiązuje. Regulamin: brak kosztów w okresie bez zleceń. Okres opłaty: 'za rozliczenie' (kierowca wybiera tydzień, miesiąc lub na żądanie); przyjęto tydzień. Kaucja przy wynajmie 850 zł. Partner na oficjalnej liście partnerów Ubera (uber.com/pl/pl/blog/lista-partnerow, stan na 8.10.2026) w: Warszawa, Kraków, Trójmiasto.",
       "noFeeIdleWeek": true,
-      "conflicting": true
+      "conflicting": true,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "evelstar-own-krakow",
@@ -1398,10 +1461,12 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://evelstar.com/praca-taxi/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "Strona: 'płacisz tylko 50 zł + 1% od obrotu brutto' za wszystkie aplikacje taxi; wypłaty co tydzień. Sprzeczność: regulamin (evelstar.com/docs/zasady_wspolpracy.pdf, §4.1) podaje dwie alternatywy: '50,00 zł za rozliczenie' albo '1% od obrotu brutto', bez wskazania, która obowiązuje. Regulamin: brak kosztów w okresie bez zleceń. Okres opłaty: 'za rozliczenie' (kierowca wybiera tydzień, miesiąc lub na żądanie); przyjęto tydzień. Kaucja przy wynajmie 850 zł. Partner na oficjalnej liście partnerów Ubera (uber.com/pl/pl/blog/lista-partnerow, stan na 8.10.2026) w: Warszawa, Kraków, Trójmiasto.",
       "noFeeIdleWeek": true,
-      "conflicting": true
+      "conflicting": true,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "evelstar-own-trojmiasto",
@@ -1426,10 +1491,12 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://evelstar.com/praca-taxi/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "Strona: 'płacisz tylko 50 zł + 1% od obrotu brutto' za wszystkie aplikacje taxi; wypłaty co tydzień. Sprzeczność: regulamin (evelstar.com/docs/zasady_wspolpracy.pdf, §4.1) podaje dwie alternatywy: '50,00 zł za rozliczenie' albo '1% od obrotu brutto', bez wskazania, która obowiązuje. Regulamin: brak kosztów w okresie bez zleceń. Okres opłaty: 'za rozliczenie' (kierowca wybiera tydzień, miesiąc lub na żądanie); przyjęto tydzień. Kaucja przy wynajmie 850 zł. Partner na oficjalnej liście partnerów Ubera (uber.com/pl/pl/blog/lista-partnerow, stan na 8.10.2026) w: Warszawa, Kraków, Trójmiasto.",
       "noFeeIdleWeek": true,
-      "conflicting": true
+      "conflicting": true,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "udriver-own-warszawa",
@@ -1454,9 +1521,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://udriver.pl/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "'50 zł + 1% Tylko tyle zapłacisz przy każdym rozliczeniu taxi. Niezależnie od tego, w ilu aplikacjach jeździsz.' Nie podano, od czego liczony jest 1% — oferta niepełna. Okres: 'za rozliczenie', wypłaty co tydzień; przyjęto tydzień. Strona: 'Płacisz tylko wtedy, kiedy zarabiasz' (niejednoznaczne, więc pole tygodnia bez jazdy pozostawiono puste). Partner na oficjalnej liście partnerów Ubera (uber.com/pl/pl/blog/lista-partnerow, stan na 8.10.2026) w: Warszawa, Kraków. Biuro w Gdańsku według strony partnera.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "udriver-own-krakow",
@@ -1481,9 +1550,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://udriver.pl/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "'50 zł + 1% Tylko tyle zapłacisz przy każdym rozliczeniu taxi. Niezależnie od tego, w ilu aplikacjach jeździsz.' Nie podano, od czego liczony jest 1% — oferta niepełna. Okres: 'za rozliczenie', wypłaty co tydzień; przyjęto tydzień. Strona: 'Płacisz tylko wtedy, kiedy zarabiasz' (niejednoznaczne, więc pole tygodnia bez jazdy pozostawiono puste). Partner na oficjalnej liście partnerów Ubera (uber.com/pl/pl/blog/lista-partnerow, stan na 8.10.2026) w: Warszawa, Kraków. Biuro w Gdańsku według strony partnera.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "udriver-own-trojmiasto",
@@ -1508,9 +1579,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://udriver.pl/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "'50 zł + 1% Tylko tyle zapłacisz przy każdym rozliczeniu taxi. Niezależnie od tego, w ilu aplikacjach jeździsz.' Nie podano, od czego liczony jest 1% — oferta niepełna. Okres: 'za rozliczenie', wypłaty co tydzień; przyjęto tydzień. Strona: 'Płacisz tylko wtedy, kiedy zarabiasz' (niejednoznaczne, więc pole tygodnia bez jazdy pozostawiono puste). Partner na oficjalnej liście partnerów Ubera (uber.com/pl/pl/blog/lista-partnerow, stan na 8.10.2026) w: Warszawa, Kraków. Biuro w Gdańsku według strony partnera.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "mbpartner-own-warszawa",
@@ -1535,9 +1608,11 @@
       "deposit": null,
       "payoutFrequency": null,
       "sourceUrl": "https://dostawca-jedzenia.pl/partner-rozliczeniowy/lista-wybranych-partnerow-rozliczeniowych/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "Kwota pochodzi ze strony zewnętrznej (zestawienie partnerów, część wpisów płatna): 'TAXI: 50 zł + 1%'. Strona partnera (mbpartners.pl/praca/uber) nie podaje opłat. Nie podano okresu ani podstawy 1% — przyjęto tydzień, oferta niepełna. Wypłaty: codziennie, co tydzień lub raz w miesiącu. Oddział trójmiejski działa jako Tkaczykowski (tkaczykowski.pl). Partner na liście Ubera w Krakowie.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "mbpartner-own-krakow",
@@ -1562,9 +1637,11 @@
       "deposit": null,
       "payoutFrequency": null,
       "sourceUrl": "https://dostawca-jedzenia.pl/partner-rozliczeniowy/lista-wybranych-partnerow-rozliczeniowych/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "Kwota pochodzi ze strony zewnętrznej (zestawienie partnerów, część wpisów płatna): 'TAXI: 50 zł + 1%'. Strona partnera (mbpartners.pl/praca/uber) nie podaje opłat. Nie podano okresu ani podstawy 1% — przyjęto tydzień, oferta niepełna. Wypłaty: codziennie, co tydzień lub raz w miesiącu. Oddział trójmiejski działa jako Tkaczykowski (tkaczykowski.pl). Partner na liście Ubera w Krakowie.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "mbpartner-own-trojmiasto",
@@ -1589,9 +1666,11 @@
       "deposit": null,
       "payoutFrequency": null,
       "sourceUrl": "https://dostawca-jedzenia.pl/partner-rozliczeniowy/lista-wybranych-partnerow-rozliczeniowych/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "Kwota pochodzi ze strony zewnętrznej (zestawienie partnerów, część wpisów płatna): 'TAXI: 50 zł + 1%'. Strona partnera (mbpartners.pl/praca/uber) nie podaje opłat. Nie podano okresu ani podstawy 1% — przyjęto tydzień, oferta niepełna. Wypłaty: codziennie, co tydzień lub raz w miesiącu. Oddział trójmiejski działa jako Tkaczykowski (tkaczykowski.pl). Partner na liście Ubera w Krakowie.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "simplypartner-own",
@@ -1616,9 +1695,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://simplypartner.pl/cennik/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "'Tylko 49 zł za rozliczenie wszystkich aplikacji!' 'Prowizję naliczamy tylko wtedy, gdy w danym tygodniu faktycznie wykonasz kursy'. Okres: za rozliczenie; przyjęto tydzień.",
-      "noFeeIdleWeek": true
+      "noFeeIdleWeek": true,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "simplypartner-rental",
@@ -1643,9 +1724,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://simplypartner.pl/praca-bolt-warszawa",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "Wynajem 'Toyota Corolla / Toyota Camry – bliżej 750–950 zł/tydz.'; podstawowe modele (Octavia, Prius 3) 450–650 zł/tydz. Przyjęto 750 zł. Paliwo po stronie kierowcy (karta paliwowa z rabatem). Strona nie mówi, czy opłata 49 zł obowiązuje przy wynajmie — oferta niepełna.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "greenpartners-own",
@@ -1670,9 +1753,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://green-partners.pl/rozliczanie-aplikacje-taxi-warszawa/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "'30 zł tygodniowo za 1 aplikację, 40 zł za 2 i więcej' (160 zł za 4 tygodnie), 'Bez procentu od obrotu'. Tu wariant 2+ aplikacji. Wypłaty co tydzień, gotówką w biurze albo przelewem. Firma: Green Group sp. z o.o. sp.k.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "btpartner-own-week-warszawa",
@@ -1697,9 +1782,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://btpartner.pl/koszty/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "Cennik: 'Tygodniowy' 50 zł / tydzień, 'Dwutygodniowy' 70 zł, 'Miesięczny' 100 zł. 'Jedna opłata za wszystkie aplikacje', 'Nie jeździsz — nie płacisz za rozliczenie'. Siedziba w Bydgoszczy; strona: 'Obsługujemy kierowców w całej Polsce' (mapa miast obejmuje Warszawę, Kraków, Gdańsk, Gdynię i Sopot).",
-      "noFeeIdleWeek": true
+      "noFeeIdleWeek": true,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "btpartner-own-month-warszawa",
@@ -1724,9 +1811,11 @@
       "deposit": null,
       "payoutFrequency": "monthly",
       "sourceUrl": "https://btpartner.pl/koszty/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "Wariant miesięczny: 100 zł za miesiąc (rozliczenie i wypłata co miesiąc). Patrz wariant tygodniowy.",
-      "noFeeIdleWeek": true
+      "noFeeIdleWeek": true,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "btpartner-own-week-krakow",
@@ -1751,9 +1840,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://btpartner.pl/koszty/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "Cennik: 'Tygodniowy' 50 zł / tydzień, 'Dwutygodniowy' 70 zł, 'Miesięczny' 100 zł. 'Jedna opłata za wszystkie aplikacje', 'Nie jeździsz — nie płacisz za rozliczenie'. Siedziba w Bydgoszczy; strona: 'Obsługujemy kierowców w całej Polsce' (mapa miast obejmuje Warszawę, Kraków, Gdańsk, Gdynię i Sopot).",
-      "noFeeIdleWeek": true
+      "noFeeIdleWeek": true,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "btpartner-own-month-krakow",
@@ -1778,9 +1869,11 @@
       "deposit": null,
       "payoutFrequency": "monthly",
       "sourceUrl": "https://btpartner.pl/koszty/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "Wariant miesięczny: 100 zł za miesiąc (rozliczenie i wypłata co miesiąc). Patrz wariant tygodniowy.",
-      "noFeeIdleWeek": true
+      "noFeeIdleWeek": true,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "btpartner-own-week-trojmiasto",
@@ -1805,9 +1898,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://btpartner.pl/koszty/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "Cennik: 'Tygodniowy' 50 zł / tydzień, 'Dwutygodniowy' 70 zł, 'Miesięczny' 100 zł. 'Jedna opłata za wszystkie aplikacje', 'Nie jeździsz — nie płacisz za rozliczenie'. Siedziba w Bydgoszczy; strona: 'Obsługujemy kierowców w całej Polsce' (mapa miast obejmuje Warszawę, Kraków, Gdańsk, Gdynię i Sopot).",
-      "noFeeIdleWeek": true
+      "noFeeIdleWeek": true,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "btpartner-own-month-trojmiasto",
@@ -1832,9 +1927,11 @@
       "deposit": null,
       "payoutFrequency": "monthly",
       "sourceUrl": "https://btpartner.pl/koszty/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "Wariant miesięczny: 100 zł za miesiąc (rozliczenie i wypłata co miesiąc). Patrz wariant tygodniowy.",
-      "noFeeIdleWeek": true
+      "noFeeIdleWeek": true,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "ramnext-own-warszawa",
@@ -1859,9 +1956,11 @@
       "deposit": null,
       "payoutFrequency": null,
       "sourceUrl": "https://www.ramnext.pl/najlepszy-partner-bolt-uber-freenow/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "'Stała, niska prowizja – 45 zł za rozliczenie', 'Ramnext pobiera zawsze 45 zł tygodniowo', brak procentu od obrotu, 'Jeśli nie jeździsz, nie ponosisz żadnych kosztów'. Siedziba w Lublinie; obecność w tym mieście wynika tylko z menu strony (podstrony miast niesprawdzone).",
-      "noFeeIdleWeek": true
+      "noFeeIdleWeek": true,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "ramnext-own-krakow",
@@ -1886,9 +1985,11 @@
       "deposit": null,
       "payoutFrequency": null,
       "sourceUrl": "https://www.ramnext.pl/najlepszy-partner-bolt-uber-freenow/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "'Stała, niska prowizja – 45 zł za rozliczenie', 'Ramnext pobiera zawsze 45 zł tygodniowo', brak procentu od obrotu, 'Jeśli nie jeździsz, nie ponosisz żadnych kosztów'. Siedziba w Lublinie; obecność w tym mieście wynika tylko z menu strony (podstrony miast niesprawdzone).",
-      "noFeeIdleWeek": true
+      "noFeeIdleWeek": true,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "ramnext-own-trojmiasto",
@@ -1913,9 +2014,11 @@
       "deposit": null,
       "payoutFrequency": null,
       "sourceUrl": "https://www.ramnext.pl/najlepszy-partner-bolt-uber-freenow/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "'Stała, niska prowizja – 45 zł za rozliczenie', 'Ramnext pobiera zawsze 45 zł tygodniowo', brak procentu od obrotu, 'Jeśli nie jeździsz, nie ponosisz żadnych kosztów'. Siedziba w Lublinie; obecność w tym mieście wynika tylko z menu strony (podstrony miast niesprawdzone).",
-      "noFeeIdleWeek": true
+      "noFeeIdleWeek": true,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "departner-own",
@@ -1940,9 +2043,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://departner.pl/zmiana-partnera-uber-bolt/",
-      "verifiedAt": "2026-11-22",
-      "notes": "'50 zł tygodniowo i 1% obrotu'; w pierwszym miesiącu bez opłaty 50 zł. Umowa miesięczna. Wypłaty co tydzień. Auto flotowe: 'do 55%' (współdzielone) lub 'do 65%' (na wyłączność) obrotu dla kierowcy, paliwo i serwis po stronie partnera, bez kaucji.",
-      "noFeeIdleWeek": null
+      "verifiedAt": "2026-12-18",
+      "notes": "'50 zł tygodniowo i 1% obrotu'; w pierwszym miesiącu bez opłaty 50 zł. Umowa miesięczna. Wypłaty co tydzień. Auto flotowe: 'do 55%' (współdzielone) lub 'do 65%' (na wyłączność) obrotu dla kierowcy, paliwo i serwis po stronie partnera, bez kaucji. Strona: umowa miesięczna, można ją wypowiedzieć bez kary.",
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": false
     },
     {
       "id": "hybgo-own",
@@ -1967,9 +2072,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://hybgo.pl/rozliczenia/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "'Trzy aplikacje' '30 zł', 'Cotygodniowe terminowe rozliczenia', 'Nie jeździsz = Nie płacisz!'. Okres opłaty nie podany wprost; przyjęto tydzień. Wynajem (Prius, Auris, Corolla z LPG) bez cen.",
-      "noFeeIdleWeek": true
+      "noFeeIdleWeek": true,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "borspartner-own",
@@ -1994,9 +2101,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://borspartner.pl/en/home/",
-      "verifiedAt": "2026-11-22",
-      "notes": "Strona: 30 zł za rozliczenie jednej aplikacji, 50 zł za dwie i więcej, brak opłaty w tygodniu bez jazdy. Wartości odczytane z niepełnie pobranej strony — do weryfikacji. Okres: za rozliczenie, wypłaty co poniedziałek; przyjęto tydzień.",
-      "noFeeIdleWeek": true
+      "verifiedAt": "2026-12-18",
+      "notes": "Strona: 30 zł za rozliczenie jednej aplikacji, 50 zł za dwie i więcej, brak opłaty w tygodniu bez jazdy. Wartości odczytane z niepełnie pobranej strony — do weryfikacji. Okres: za rozliczenie, wypłaty co poniedziałek; przyjęto tydzień. Weryfikacja 18.12.2026: strona pobrana w całości: 30 zł za jedną aplikację, 50 zł za dwie i więcej, brak opłaty w tygodniu bez jazdy. Potwierdzone.",
+      "noFeeIdleWeek": true,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "borspartner-rental-corolla",
@@ -2021,9 +2130,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://borspartner.pl/en/taxi-rental-cracow/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "Toyota Corolla (hybryda + LPG) 800 zł/tydz. Także Fabia 500, Honda Insight 550, Prius 600, Auris 700 zł/tydz. Strona wynajmu zm. 21.02.2025. Opłata za rozliczenie przy wynajmie nie podana — oferta niepełna.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "bonitocars-rental-corolla",
@@ -2048,9 +2159,11 @@
       "deposit": null,
       "payoutFrequency": null,
       "sourceUrl": "https://bonitocars.pl/wynajem/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "Toyota Corolla (2020–2026) na wyłączność '750 – 950 zł / tydz.' (przyjęto 750 zł), 'Prowizja 1% od obrotu brutto', 'rozliczenie w cenie najmu', paliwo po stronie kierowcy. Zmiennik 500 zł/tydz.; także Fabia 400, Yaris Cross 850, Camry 1200 zł/tydz. Model procentowy 'nawet 60/40'. Kaucja nie podana.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "lbncars-rental-corolla-warszawa",
@@ -2075,9 +2188,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://lbncars.pl/praca-taxi-krakow/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "Toyota Corolla 'od 590 zł*' / tydz., 800 zł bez bonusu flotowego (przyjęto 800 zł). Także C-HR od 850, Prius+ od 800, Auris od 500, Prius od 500, Fabia od 400 zł. 'Wszystkie modele są dostępne w każdym z 17 miast' (w tym Warszawa i Trójmiasto). Opłata za rozliczenie nie podana — oferta niepełna. Wypłaty w poniedziałek.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "lbncars-rental-corolla-krakow",
@@ -2102,9 +2217,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://lbncars.pl/praca-taxi-krakow/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "Toyota Corolla 'od 590 zł*' / tydz., 800 zł bez bonusu flotowego (przyjęto 800 zł). Także C-HR od 850, Prius+ od 800, Auris od 500, Prius od 500, Fabia od 400 zł. 'Wszystkie modele są dostępne w każdym z 17 miast' (w tym Warszawa i Trójmiasto). Opłata za rozliczenie nie podana — oferta niepełna. Wypłaty w poniedziałek.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "lbncars-rental-corolla-trojmiasto",
@@ -2129,9 +2246,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://lbncars.pl/praca-taxi-krakow/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "Toyota Corolla 'od 590 zł*' / tydz., 800 zł bez bonusu flotowego (przyjęto 800 zł). Także C-HR od 850, Prius+ od 800, Auris od 500, Prius od 500, Fabia od 400 zł. 'Wszystkie modele są dostępne w każdym z 17 miast' (w tym Warszawa i Trójmiasto). Opłata za rozliczenie nie podana — oferta niepełna. Wypłaty w poniedziałek.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "starpartner-rental-corolla-warszawa",
@@ -2156,9 +2275,11 @@
       "deposit": null,
       "payoutFrequency": null,
       "sourceUrl": "https://starpartner.pl/en/rent-a-taxi/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "Toyota Corolla 2021 (hybryda + LPG) 800 zł/tydz. (promocyjnie 400 zł). Także Corolla 2024 900 (promo 500), Prius+ 750, Prius 3 550, Fabia 350 zł/tydz. Miasta: Warszawa, Gdańsk, Gdynia, Sopot (FAQ). Opłata za rozliczenie nie podana — oferta niepełna.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "starpartner-rental-corolla-trojmiasto",
@@ -2183,9 +2304,11 @@
       "deposit": null,
       "payoutFrequency": null,
       "sourceUrl": "https://starpartner.pl/en/rent-a-taxi/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "Toyota Corolla 2021 (hybryda + LPG) 800 zł/tydz. (promocyjnie 400 zł). Także Corolla 2024 900 (promo 500), Prius+ 750, Prius 3 550, Fabia 350 zł/tydz. Miasta: Warszawa, Gdańsk, Gdynia, Sopot (FAQ). Opłata za rozliczenie nie podana — oferta niepełna.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "natviol-rental-warszawa",
@@ -2210,9 +2333,11 @@
       "deposit": 0,
       "payoutFrequency": null,
       "sourceUrl": "https://natviol.com/wynajem-samochodu-warszawa/",
-      "verifiedAt": "2026-11-22",
-      "notes": "Wynajem 'już od ok. 550 zł / tydzień', bez kaucji, paliwo po stronie kierowcy, czynsz pobierany co wtorek. Model auta nie podany w tekście. Opłata za rozliczenie nie podana — oferta niepełna. Flota tylko w Warszawie, Trójmieście, Łodzi i Bydgoszczy; w Krakowie tylko rozliczenia (strona Bolt Kraków). Partner na oficjalnej liście partnerów Ubera (uber.com/pl/pl/blog/lista-partnerow, stan na 8.10.2026) w: Warszawa, Kraków, Trójmiasto.",
-      "noFeeIdleWeek": null
+      "verifiedAt": "2026-12-18",
+      "notes": "Wynajem 'już od ok. 550 zł / tydzień', bez kaucji, paliwo po stronie kierowcy, czynsz pobierany co wtorek. Model auta nie podany w tekście. Opłata za rozliczenie nie podana — oferta niepełna. Flota tylko w Warszawie, Trójmieście, Łodzi i Bydgoszczy; w Krakowie tylko rozliczenia (strona Bolt Kraków). Partner na oficjalnej liście partnerów Ubera (uber.com/pl/pl/blog/lista-partnerow, stan na 8.10.2026) w: Warszawa, Kraków, Trójmiasto. Weryfikacja 18.12.2026: bez zmian. Strona podaje też okres wypowiedzenia 1 tydzień.",
+      "noFeeIdleWeek": null,
+      "noticeWeeks": 1,
+      "exitPenalty": null
     },
     {
       "id": "natviol-rental-trojmiasto",
@@ -2237,9 +2362,11 @@
       "deposit": 0,
       "payoutFrequency": null,
       "sourceUrl": "https://natviol.com/wynajem-samochodu-trojmiasto/",
-      "verifiedAt": "2026-11-22",
-      "notes": "Wynajem 'już od ok. 550 zł / tydzień', bez kaucji, paliwo po stronie kierowcy, czynsz pobierany co wtorek. Model auta nie podany w tekście. Opłata za rozliczenie nie podana — oferta niepełna. Flota tylko w Warszawie, Trójmieście, Łodzi i Bydgoszczy; w Krakowie tylko rozliczenia (strona Bolt Kraków). Partner na oficjalnej liście partnerów Ubera (uber.com/pl/pl/blog/lista-partnerow, stan na 8.10.2026) w: Warszawa, Kraków, Trójmiasto.",
-      "noFeeIdleWeek": null
+      "verifiedAt": "2026-12-18",
+      "notes": "Wynajem 'już od ok. 550 zł / tydzień', bez kaucji, paliwo po stronie kierowcy, czynsz pobierany co wtorek. Model auta nie podany w tekście. Opłata za rozliczenie nie podana — oferta niepełna. Flota tylko w Warszawie, Trójmieście, Łodzi i Bydgoszczy; w Krakowie tylko rozliczenia (strona Bolt Kraków). Partner na oficjalnej liście partnerów Ubera (uber.com/pl/pl/blog/lista-partnerow, stan na 8.10.2026) w: Warszawa, Kraków, Trójmiasto. Weryfikacja 18.12.2026: bez zmian. Strona podaje też okres wypowiedzenia 1 tydzień.",
+      "noFeeIdleWeek": null,
+      "noticeWeeks": 1,
+      "exitPenalty": null
     },
     {
       "id": "kmpartners-rental-corolla",
@@ -2264,9 +2391,11 @@
       "deposit": 0,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://www.km-partners.pl/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "Toyota Corolla / C-HR 'Już od 550 zł / tydzień'. Także Auris od 450, Prius od 350, Ibiza/Fabia od 250 zł. 'Nie pobieramy kaucji', paliwo po stronie kierowcy, czynsz potrącany z tygodniowego utargu. Opłata za rozliczenie nie podana — oferta niepełna.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "select-rental-corolla",
@@ -2291,9 +2420,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://selectgda.pl/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "Toyota Corolla 'od 850 zł / tydzień'. Także Fabia kombi od 600, Yaris od 750, Yaris Cross od 850 zł. Przelew raz w tygodniu, '14 dni urlopu' od czynszu. Strona nieaktualizowana od listopada 2024 — ceny mogą być nieaktualne. Opłata za rozliczenie nie podana — oferta niepełna. Na liście partnerów Ubera (Trójmiasto).",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "saltexpress-own-warszawa",
@@ -2318,9 +2449,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://saltexpress.pl/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "'Jedna opłata za wszystkie aplikacje' — kwota nie podana, oferta niepełna. 'Nie jeździłeś w danym tygodniu - nie ponosisz kosztów'. Wypłaty w każdą środę. Strona z 2024 r.",
-      "noFeeIdleWeek": true
+      "noFeeIdleWeek": true,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "saltexpress-own-krakow",
@@ -2345,9 +2478,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://saltexpress.pl/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "'Jedna opłata za wszystkie aplikacje' — kwota nie podana, oferta niepełna. 'Nie jeździłeś w danym tygodniu - nie ponosisz kosztów'. Wypłaty w każdą środę. Strona z 2024 r.",
-      "noFeeIdleWeek": true
+      "noFeeIdleWeek": true,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "saltexpress-own-trojmiasto",
@@ -2372,9 +2507,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://saltexpress.pl/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "'Jedna opłata za wszystkie aplikacje' — kwota nie podana, oferta niepełna. 'Nie jeździłeś w danym tygodniu - nie ponosisz kosztów'. Wypłaty w każdą środę. Strona z 2024 r.",
-      "noFeeIdleWeek": true
+      "noFeeIdleWeek": true,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "autopilot-own",
@@ -2399,9 +2536,11 @@
       "deposit": null,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://auto-pilot.pl/en/prices/",
-      "verifiedAt": "2026-11-22",
+      "verifiedAt": "2026-12-18",
       "notes": "Cennik: 'With your car (3 apps)' 100 zł, 'With our car (3 apps)' 75 zł. Okres opłaty nie podany — oferta niepełna. Wypłaty co tydzień.",
-      "noFeeIdleWeek": null
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     },
     {
       "id": "mastertaxi-split",
@@ -2422,12 +2561,14 @@
         "uber",
         "bolt"
       ],
-      "deposit": null,
+      "deposit": 0,
       "payoutFrequency": "weekly",
       "sourceUrl": "https://www.olx.pl/oferta/praca/praca-kierowca-student-do-60-dla-ciebie-7000zl-uber-bolt-3miasto-3000-zl-welcome-bonus-350-zl-zwrot-badania-wyplaty-codziennie-start-24h-CID4-ID1avEMk.html",
-      "verifiedAt": "2026-11-22",
-      "notes": "Ogłoszenie OLX z 21.11.2026 (Master Investment Sp. z o.o.): 'Do 60% netto od obrotu dla Ciebie', nowa Toyota Corolla, 'Pokrywamy wszystkie koszty (paliwo, serwis, ubezpieczenie)'. 60% to wartość maksymalna; nie podano, od czego liczony jest obrót netto. Oferta skierowana do studentów. Welcome bonus 3000 zł.",
-      "noFeeIdleWeek": null
+      "verifiedAt": "2026-12-18",
+      "notes": "Ogłoszenie OLX z 21.11.2026 (Master Investment Sp. z o.o.): 'Do 60% netto od obrotu dla Ciebie', nowa Toyota Corolla, 'Pokrywamy wszystkie koszty (paliwo, serwis, ubezpieczenie)'. 60% to wartość maksymalna; nie podano, od czego liczony jest obrót netto. Oferta skierowana do studentów. Welcome bonus 3000 zł. Ogłoszenie: 0 zł kaucji i 0 zł wkładu własnego.",
+      "noFeeIdleWeek": null,
+      "noticeWeeks": null,
+      "exitPenalty": null
     }
   ],
   "partnersWithoutTerms": [
