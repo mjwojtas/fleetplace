@@ -16,6 +16,8 @@ export const COPY = {
     start: "Zaczynamy",
     startGuideLink: "Dopiero zaczynasz? Zobacz, jak zacząć",
     note: "Pokażemy szacunek, nie obietnicę.",
+    disclaimer:
+      "Twój zarobek zależy przede wszystkim od tego, ile pasażerowie zapłacą Ci za godzinę jazdy (miasto, pory i dni jazdy, ruch), oraz od kosztów: prowizji aplikacji, opłat partnera, auta i paliwa. Kwoty traktuj jako rząd wielkości.",
   },
   earningsFactors: {
     title: "Od czego zależy Twój zarobek?",

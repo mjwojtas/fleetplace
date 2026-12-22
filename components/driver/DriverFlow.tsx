@@ -79,7 +79,10 @@ export function DriverFlow({ offers, partners, assumptions, dataDate }: DriverFl
           >
             {COPY.intro.start}
           </PrimaryButton>
-          <p className="-mt-3 text-center text-sm text-zinc-600 dark:text-zinc-400">{COPY.intro.note}</p>
+          <p className="-mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+            <strong className="font-semibold text-zinc-900 dark:text-zinc-100">{COPY.intro.note}</strong>{" "}
+            {COPY.intro.disclaimer}
+          </p>
           <Link
             href={t.lang === "pl" ? "/jak-zaczac" : `/jak-zaczac?lang=${t.lang}`}
             className="text-center text-sm font-medium text-burgundy-700 underline underline-offset-4 dark:text-burgundy-400"

@@ -33,6 +33,7 @@ export interface Dict {
       start: string;
       startGuideLink: string;
       note: string;
+      disclaimer: string;
     };
     earningsFactors: { title: string; items: ReadonlyArray<readonly [string, string]>; closing: string };
     back: string;
@@ -296,6 +297,8 @@ export const UK: Dict = {
       start: "Почати",
       startGuideLink: "Тільки починаєте? Дізнайтеся, як почати",
       note: "Ми показуємо оцінку, а не обіцянку.",
+      disclaimer:
+        "Ваш заробіток залежить передусім від того, скільки пасажири заплатять вам за годину їзди (місто, час і дні, трафік), а також від витрат: комісії застосунку, плати партнеру, авто й пального. Сприймайте суми як порядок величини.",
     },
     earningsFactors: {
       title: "Від чого залежить ваш заробіток?",
@@ -522,6 +525,8 @@ export const EN: Dict = {
       start: "Start",
       startGuideLink: "Just starting? See how to begin",
       note: "This is an estimate, not a promise.",
+      disclaimer:
+        "Your earnings depend mostly on how much passengers pay you per hour of driving (city, times and days, traffic) and on costs: app commission, partner fees, car and fuel. Treat the amounts as an order of magnitude.",
     },
     earningsFactors: {
       title: "What do your earnings depend on?",
