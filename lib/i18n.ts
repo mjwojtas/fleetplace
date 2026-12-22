@@ -293,7 +293,7 @@ export const UK: Dict = {
     intro: {
       title: "Знайдіть флотового партнера, з яким вигідно саме вам!",
       body:
-        "5 запитань і рейтинг пропозицій у вашому місті. Без імені, телефону та e-mail.",
+        "5 запитань і рейтинг пропозицій у вашому місті, підібраних саме для вас. Без імені, телефону та e-mail.",
       start: "Почати",
       startGuideLink: "Тільки починаєте? Дізнайтеся, як почати",
       note: "Ми показуємо оцінку, а не обіцянку.",
@@ -521,7 +521,7 @@ export const EN: Dict = {
     intro: {
       title: "Find a fleet partner that pays off for you!",
       body:
-        "5 questions and a ranking of offers in your city. No name, phone or e-mail.",
+        "5 questions and a ranking of offers in your city, matched to you. No name, phone or e-mail.",
       start: "Start",
       startGuideLink: "Just starting? See how to begin",
       note: "This is an estimate, not a promise.",
