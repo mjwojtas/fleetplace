@@ -75,12 +75,12 @@ Zmiany względem v1:
 | Werdykt, tryb A, co najmniej jedna oferta mieści się w H | „[N] ofert da Ci minimum [X] zł przy [H] h tygodniowo. Najlepsza: [partner], [kwota] zł.” (odmiana: „1 oferta da”, „2–4 oferty dadzą”, „5 ofert da”) |
 | Werdykt, tryb A, żadna oferta nie mieści się w H | „Przy [H] h tygodniowo żadna oferta nie da [X] zł. Najbliżej: [partner], potrzebujesz o [N] h więcej.” („Najbliżej” = najmniej brakujących godzin) |
 | Werdykt, tryb B | „Najwięcej zarobisz u [partner]: [kwota] zł miesięcznie przy [H] h.” |
-| Disclaimer, ekran startowy | „**Pokażemy szacunek, nie obietnicę.** Twój zarobek zależy przede wszystkim od tego, ile pasażerowie zapłacą Ci za godzinę jazdy (miasto, pory i dni jazdy, ruch), oraz od kosztów: prowizji aplikacji, opłat partnera, auta i paliwa. Kwoty traktuj jako rząd wielkości.” |
+| Disclaimer, ekran startowy | „Pokażemy szacunek, nie obietnicę.” (krótka notka pod przyciskiem „Zaczynamy”; czynniki zarobku są opisane na ekranie wyników w bloku „Od czego zależy Twój zarobek?”) |
 | Disclaimer, wynik (rozwijany, nad werdyktem) | „Od czego zależy Twój zarobek?”: **Obrót na godzinę:** miasto, pory i dni jazdy (wieczory, weekendy, wydarzenia), pogoda, Twoje doświadczenie i to, ile kursów przyjmujesz. **Liczba godzin**, które faktycznie przejeździsz. **Koszty:** prowizja aplikacji, VAT od przejazdów, opłaty partnera, wynajem auta, paliwo (LPG czy benzyna, spalanie Twojego auta). **Bonusy i napiwki:** mogą podnieść zarobek, ale ich nie wliczamy. **Podatek i ZUS:** nie odejmujemy, bo zależą od Twojej umowy i sytuacji. „Dlatego pokazujemy przedział, a nie dokładną kwotę. Warunki zawsze potwierdź u partnera.” |
 | Zarobek jako przedział | „Zarobisz [od]–[do] zł miesięcznie, pracując [H] h tygodniowo”, pod spodem „typowo [kwota] zł”; w trybie A dodatkowo „Zależnie od obrotu na godzinę: [od]–[do] h.” |
 | Opłata miesięczna w źródle | „[kwota] zł/mies. (≈ [kwota tygodniowa] zł/tydz.)”, np. „50 zł/mies. (≈ 11,54 zł/tydz.)” |
 | Wprowadzenie, tytuł *(propozycja, krok 3)* | „Znajdź partnera flotowego, który Tobie się opłaca!” |
-| Wprowadzenie, tekst *(propozycja)* | „Odpowiedz na 5 krótkich pytań. Porównamy oferty partnerów w Twoim mieście i pokażemy, ile zarobisz albo ile musisz jeździć. Nie pytamy o imię, telefon ani e-mail.” |
+| Wprowadzenie, tekst | „5 pytań i ranking ofert z Twojego miasta. Bez imienia, telefonu i e-maila.” |
 | Podsumowanie, tryb B *(propozycja)* | „Szukamy partnera dla kierowcy z [miasta], który chce sprawdzić, ile zarobi, jeżdżąc około [H] godzin tygodniowo [autem].” |
 | Brak obrotu na godzinę *(propozycja)* | „Nie mamy publicznego źródła obrotu na godzinę dla tego miasta. Wpisz w „Twoich założeniach”, ile średnio płacą pasażerowie za godzinę jazdy, a policzymy wynik.” |
 | VAT założony *(propozycja)* | „Oferta nie podaje VAT od przejazdów, przyjęliśmy 8%.” |
